@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { contactUrl, siteName, sites } from "../config";
+import { affiliateDisclosure, contactUrl, siteName, sites } from "../config";
 import { checkedOn } from "../data/models";
 import { groups, tools } from "../lib/tools";
 ---
@@ -18,5 +18,6 @@ import { groups, tools } from "../lib/tools";
   </ul>
   <h2>Corrections</h2>
   <p>If a price, a limit, or a tool result is wrong, send the official page that shows the current fact through <a href={contactUrl} rel="noopener" target="_blank">our publisher page</a>.</p>
+  <p>{affiliateDisclosure} Current links are listed on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page.</p>
   <p>{siteName} is not affiliated with Cloudflare, Google, IANA, Have I Been Pwned, HackerTarget, networkcalc, or the model providers. Their names appear because the tools use their public interfaces.</p>
 </Base>

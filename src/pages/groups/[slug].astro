@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AffiliateSlot from "../../components/AffiliateSlot.astro";
+import RecommendedTools from "../../components/RecommendedTools.astro";
 import { siteName, sites } from "../../config";
 import { groups, toolsInGroup } from "../../lib/tools";
 export function getStaticPaths() {
@@ -27,4 +28,5 @@ const list = toolsInGroup(group.id);
       <li><a href={`/tools/${tool.slug}/`}><strong>{tool.name}</strong><span>{tool.summary}</span></a></li>
     ))}
   </ul>
+  {group.id === "seo" && <RecommendedTools ids={["mangools", "seranking"]} />}
 </Base>

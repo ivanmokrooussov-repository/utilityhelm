@@ -1,15 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
-import { affiliateLabels, affiliateLinks, siteName } from "../config";
+import { affiliateBlurbs, affiliateLabels, affiliateLinks, siteName } from "../config";
 const active = Object.entries(affiliateLinks).flatMap(([id, href]) => {
   const url = href?.trim();
-  return url ? [{ id, url, label: affiliateLabels[id] ?? id }] : [];
+  return url ? [{ id, url, label: affiliateLabels[id] ?? id, blurb: affiliateBlurbs[id] ?? "" }] : [];
 });
 ---
 <Base title={`Affiliate disclosure | ${siteName}`} description={`When a ${siteName} link is labelled affiliate, we may earn a commission. Tool results do not change.`}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Affiliate disclosure</span></nav>
   <h1>Affiliate disclosure</h1>
-  <p class="lede">Some links on {siteName} may be affiliate links. If you use one and buy something, the seller may pay a commission. Those links are labelled <span class="aff">affiliate</span> and use <code>rel="sponsored"</code>.</p>
+  <p class="lede">Some links are affiliate links; we may earn a commission at no cost to you. Those links are labelled <span class="aff">affiliate</span> and use <code>rel="sponsored"</code>.</p>
   <p>You should not pay more because of the link, unless the seller's own offer says otherwise. {siteName} does not set the seller's price. A commission does not change a tool result, a price in the model table, or the order of the tools.</p>
   <p>Every earning URL lives in <code>src/config.ts</code> under <code>affiliateLinks</code>. A slot that is null or blank renders no button. Tool pages do not contain a tracking URL of their own.</p>
   {active.length === 0 ? (
@@ -19,7 +19,10 @@ const active = Object.entries(affiliateLinks).flatMap(([id, href]) => {
       <p>This build has these affiliate links:</p>
       <ul>
         {active.map((item) => (
-          <li><a href={item.url} rel="sponsored noopener" target="_blank">{item.label}</a></li>
+          <li>
+            <a href={item.url} rel="sponsored noopener" target="_blank">{item.label}</a>
+            {item.blurb ? <span> — {item.blurb}</span> : null}
+          </li>
         ))}
       </ul>
     </>

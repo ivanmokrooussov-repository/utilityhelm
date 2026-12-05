@@ -137,6 +137,19 @@ table.prices button.linkish { background: none; color: var(--navy); border: 0; p
 .meter { height: .55rem; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: .35rem 0 .2rem; }
 .meter span { display: block; height: 100%; background: var(--teal); }
 .links { padding-left: 1.2rem; }
+.recommend {
+  margin: 1.5rem 0 0;
+  max-width: 38rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .85rem 1rem .95rem;
+}
+.recommend h2 { font-size: 1.05rem; margin: 0 0 .35rem; }
+.recommend ul { margin: 0 0 .55rem; padding-left: 1.15rem; }
+.recommend li { margin: .4rem 0; }
+.recommend-blurb { display: block; color: var(--muted); font-size: .92rem; }
+.recommend .small { margin: 0; }
 .src { display: block; font-size: .84rem; color: var(--muted); margin-top: .15rem; }
 
 @media (max-width: 860px) {
