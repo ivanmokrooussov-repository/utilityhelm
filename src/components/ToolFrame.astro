@@ -1,5 +1,6 @@
 ---
 import AffiliateSlot from "./AffiliateSlot.astro";
+import RecommendedTools from "./RecommendedTools.astro";
 import { sites } from "../config";
 import { groupById, relatedTools, type Tool } from "../lib/tools";
 interface Props { tool: Tool }
@@ -30,6 +31,7 @@ const related = relatedTools(tool);
   {tool.steps.map((step) => <li>{step}</li>)}
 </ol>
 {tool.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+{tool.group === "seo" && <RecommendedTools ids={["mangools", "seranking"]} />}
 <h2>Related tools</h2>
 <ul class="chips">
   {related.map((item) => <li><a href={`/tools/${item.slug}/`}>{item.name}</a></li>)}

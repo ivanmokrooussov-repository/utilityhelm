@@ -79,7 +79,7 @@ export const affiliateLinks: Record<string, string | null> = {
 
 The visit link then uses that URL, shows an "affiliate" label, and sets `rel="sponsored noopener"`. Slots that are null stay invisible. Do not put a tracking URL in a page or a data file.
 
-`ai-starter-pack` is the starter pack linked from the AI tools. The other slots are null.
+`ai-starter-pack` is the starter pack linked from the AI tools. `mangools` and `seranking` are the SEO recommendations. The other slots are null.
 
 ## The folders
 

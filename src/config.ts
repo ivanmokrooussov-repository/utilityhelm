@@ -26,6 +26,15 @@ export const sites = {
  * to cross-link from the AI tools.
  */
 export const affiliateLinks: Record<string, string | null> = {
+  /**
+   * Mangools documents the tracking link as a Mangools address with the
+   * affiliate ID hash on the end: `https://mangools.com#your-affiliate-ID`
+   * (Help Center, "The Mangools affiliate program"). No slash before the
+   * hash, and not a `?ref=` query. Content links only — not for paid ads.
+   */
+  mangools: "https://mangools.com#a6b1474db6aee0897b377a64f",
+  /** SE Ranking tracking link. Content links only — not for paid ads. */
+  seranking: "https://seranking.com/?ga=5366844&source=link",
   "dns-lookup": null,
   "rdap-lookup": null,
   "email-auth": null,
@@ -62,8 +71,16 @@ export const affiliateLinks: Record<string, string | null> = {
 };
 
 export const affiliateLabels: Record<string, string> = {
+  mangools: "Mangools",
+  seranking: "SE Ranking",
   "ai-starter-pack": "AI model starter pack ($2.99)",
 };
 
+/** Neutral one-line descriptions. No prices, rankings, or performance claims. */
+export const affiliateBlurbs: Record<string, string> = {
+  mangools: "Beginner-friendly SEO tools, including KWFinder.",
+  seranking: "All-in-one SEO platform for rank tracking and site audits.",
+};
+
 export const affiliateDisclosure =
-  "A link labelled affiliate may earn UtilityHelm a commission if you buy. It does not change the tool results.";
+  "Some links are affiliate links; we may earn a commission at no cost to you. It does not change the tool results.";
