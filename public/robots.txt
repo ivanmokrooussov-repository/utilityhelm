@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://utilityhelm.pages.dev/sitemap-index.xml

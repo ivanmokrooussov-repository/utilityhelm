@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteName } from "../config";
+---
+<Base title={`Privacy | ${siteName}`} description={`${siteName} sets no cookies and runs tools in the browser. A few tools send a hostname, URL, or hash prefix to a public API.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Privacy</span></nav>
+  <h1>Privacy</h1>
+  <p class="lede">{siteName} sets no cookies and loads no analytics, advertising, or tracking scripts. There are no accounts. Text you type into a local tool is not uploaded.</p>
+  <h2>What stays on this page</h2>
+  <p>Generators and converters (passwords, JSON, Base64, URLs, time, regular expressions, UUIDs, cron, meta tags, snippets, JSON-LD, word counts, token estimates, prices, QR codes, image resizing, favicons, and social images) run in your browser. Closing the tab drops what you typed.</p>
+  <h2>Tools that contact a public service</h2>
+  <p>These requests are made by your browser, with credentials omitted and no referrer. {siteName} does not run a server that sees them.</p>
+  <ul>
+    <li><strong>DNS lookup, email authentication, DNSSEC and CAA.</strong> The hostname and record type go to <code>cloudflare-dns.com</code> or <code>dns.google</code>, using DNS-over-HTTPS.</li>
+    <li><strong>RDAP lookup.</strong> The domain goes to <code>data.iana.org</code> (the bootstrap file) and then to the registry RDAP server IANA lists for that ending.</li>
+    <li><strong>Certificate info.</strong> The hostname goes to <code>networkcalc.com</code>, which returns the certificate it received on port 443.</li>
+    <li><strong>HTTP headers.</strong> The URL goes to <code>api.hackertarget.com</code>, which requests the URL and returns headers and redirect hops.</li>
+    <li><strong>Link preview, robots.txt, and sitemaps.</strong> The URL goes to <code>api.allorigins.win</code>, which downloads the file and may cache it for a few minutes. The HTML or text is then read in your browser.</li>
+    <li><strong>What's my IP.</strong> Your browser asks <code>ipwho.is</code>. That service sees the public IP of your connection and returns a location estimate. If it does not answer, the page asks <code>api.ipify.org</code> for the address only.</li>
+    <li><strong>Breach check.</strong> The password is hashed with SHA-1 on this page. Only the first five characters of the hash go to <code>api.pwnedpasswords.com</code>. The password is not sent. Cloudflare, in front of that API, may set a cookie on the <code>pwnedpasswords.com</code> domain. This site does not read that cookie.</li>
+  </ul>
+  <h2>The host</h2>
+  <p>The site is planned to be hosted on Cloudflare Pages. The host processes connection data such as IP address and the page requested, under the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare privacy policy</a>. Publishing has not been turned on from this repository.</p>
+  <h2>Links</h2>
+  <p>Links to other sites, including a labelled affiliate link, are governed by those sites.</p>
+</Base>

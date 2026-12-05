@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteName, siteUrl, tagline } from "../config";
+import { checkedOn, models } from "../data/models";
+import { groups, tools, toolsInGroup } from "../lib/tools";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  url: siteUrl + "/",
+  description: tagline,
+};
+---
+<Base title={`${siteName} · ${tagline}`} description={tagline} jsonLd={jsonLd}>
+  <section class="hero">
+    <p class="eyebrow">{tools.length} tools · no account</p>
+    <h1>{siteName}</h1>
+    <p class="lede">{tagline}. Each tool does the work in your browser. When a tool has to ask a public service, the page says what is sent.</p>
+    <div class="cta-row">
+      <a class="btn" href="/tools/">Browse the tools</a>
+      <a class="btn ghost" href="/privacy/">What gets sent</a>
+    </div>
+    <ul class="stats">
+      <li><b>{tools.length}</b> tools</li>
+      <li><b>{groups.length}</b> groups</li>
+      <li><b>{models.length}</b> priced models</li>
+      <li><b>{checkedOn}</b> prices checked</li>
+    </ul>
+  </section>
+  {groups.map((group) => (
+    <section>
+      <h2 id={group.id}><a href={`/groups/${group.id}/`}>{group.name}</a></h2>
+      <p class="small">{group.blurb}</p>
+      <ul class="tool-grid">
+        {toolsInGroup(group.id).map((tool) => (
+          <li><a href={`/tools/${tool.slug}/`}><strong>{tool.name}</strong><span>{tool.summary}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

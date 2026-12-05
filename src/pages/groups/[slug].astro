@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import AffiliateSlot from "../../components/AffiliateSlot.astro";
+import { siteName, sites } from "../../config";
+import { groups, toolsInGroup } from "../../lib/tools";
+export function getStaticPaths() {
+  return groups.map((group) => ({ params: { slug: group.id }, props: { group } }));
+}
+const { group } = Astro.props;
+const list = toolsInGroup(group.id);
+---
+<Base title={`${group.name} | ${siteName}`} description={group.blurb}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{group.name}</span></nav>
+  <h1>{group.name}</h1>
+  <p class="lede">{group.blurb}</p>
+  {group.id === "ai" && (
+    <aside class="block note">
+      <p>Longer write-ups are on <a href={sites.aiModelReviewHub} rel="noopener" target="_blank">AI Model Review Hub</a>.</p>
+      <AffiliateSlot id="ai-starter-pack" />
+    </aside>
+  )}
+  {group.id === "privacy" && (
+    <p>See also <a href={sites.privateAsync} rel="noopener" target="_blank">PrivateAsync</a>.</p>
+  )}
+  <ul class="tool-grid">
+    {list.map((tool) => (
+      <li><a href={`/tools/${tool.slug}/`}><strong>{tool.name}</strong><span>{tool.summary}</span></a></li>
+    ))}
+  </ul>
+</Base>

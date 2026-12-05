@@ -1,0 +1,14 @@
+---
+import { affiliateDisclosure, affiliateLabels, affiliateLinks } from "../config";
+interface Props { id: string }
+const { id } = Astro.props;
+const href = affiliateLinks[id]?.trim() ?? "";
+const label = affiliateLabels[id] ?? "Partner offer";
+---
+{href && (
+  <p class="aff-note">
+    {affiliateDisclosure}
+    <a href={href} rel="sponsored noopener" target="_blank">{label}</a>
+    <span class="aff">affiliate</span>
+  </p>
+)}

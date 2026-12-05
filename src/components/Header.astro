@@ -1,0 +1,23 @@
+---
+import { siteName } from "../config";
+const path = Astro.url.pathname;
+const items = [
+  ["/tools/", "Tools"],
+  ["/about/", "About"],
+];
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/favicon.svg" width="30" height="30" alt="" />
+      <span>{siteName}</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {items.map(([href, label]) => (
+          <li><a href={href} aria-current={path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
