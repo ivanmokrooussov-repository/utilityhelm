@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { contactUrl, siteName, sites } from "../config";
+import { checkedOn } from "../data/models";
+import { groups, tools } from "../lib/tools";
+---
+<Base title={`About | ${siteName}`} description={`${siteName} is a free set of browser utilities. It is not operated by the DNS, certificate, or AI providers the tools query.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
+  <h1>About {siteName}</h1>
+  <p class="lede">{siteName} is a static collection of {tools.length} small utilities in {groups.length} groups. The pages are files. There is no account and no database.</p>
+  <p>Most tools finish in the browser. A few have to ask a public service because a web page cannot see another site's DNS, certificate, or HTML on its own. Those pages name the service and what is sent. They show the response they got. They do not fill a gap with a made-up answer.</p>
+  <p>AI prices and context windows were copied from each provider's own pages on {checkedOn}. The model table links to those pages. When a provider changes a price, the figure here stays wrong until someone checks the page and updates the data file.</p>
+  <h2>Related sites</h2>
+  <ul class="links">
+    <li><a href={sites.indexHelm} rel="noopener" target="_blank">IndexHelm</a>, a directory of open-source AI and search tools.</li>
+    <li><a href={sites.aiModelReviewHub} rel="noopener" target="_blank">AI Model Review Hub</a>, longer notes on models.</li>
+    <li><a href={sites.privateAsync} rel="noopener" target="_blank">PrivateAsync</a>, for people who want more of their browsing off other people's servers.</li>
+  </ul>
+  <h2>Corrections</h2>
+  <p>If a price, a limit, or a tool result is wrong, send the official page that shows the current fact through <a href={contactUrl} rel="noopener" target="_blank">our publisher page</a>.</p>
+  <p>{siteName} is not affiliated with Cloudflare, Google, IANA, Have I Been Pwned, HackerTarget, networkcalc, or the model providers. Their names appear because the tools use their public interfaces.</p>
+</Base>

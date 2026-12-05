@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { groups, tools } from "../../lib/tools";
+---
+<Base title={`Tools | ${siteName}`} description={`All ${tools.length} UtilityHelm tools, grouped by job.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Tools</span></nav>
+  <h1>Tools</h1>
+  <p class="lede">Filter by name or group. Every tool has its own page, with the working tool first and a short explanation under it.</p>
+  <div class="filters">
+    <label>Search
+      <input id="tool-q" type="search" autocomplete="off" />
+    </label>
+    <label>Group
+      <select id="tool-g">
+        <option value="">All groups</option>
+        {groups.map((group) => <option value={group.id}>{group.name}</option>)}
+      </select>
+    </label>
+  </div>
+  <p class="small" id="tool-count" aria-live="polite">{tools.length} tools</p>
+  <ul class="tool-grid" id="tool-list">
+    {tools.map((tool) => (
+      <li data-card data-name={tool.name.toLowerCase()} data-summary={tool.summary.toLowerCase()} data-group={tool.group}>
+        <a href={`/tools/${tool.slug}/`}>
+          <span class="glyph">{groups.find((group) => group.id === tool.group)?.name.split(" ")[0]}</span>
+          <strong>{tool.name}</strong>
+          <span>{tool.summary}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+<script>
+  const query = document.querySelector<HTMLInputElement>("#tool-q");
+  const group = document.querySelector<HTMLSelectElement>("#tool-g");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-card]")];
+  const count = document.querySelector("#tool-count");
+  const apply = () => {
+    const q = (query?.value ?? "").trim().toLowerCase();
+    const g = group?.value ?? "";
+    let shown = 0;
+    for (const card of cards) {
+      const hay = `${card.dataset.name} ${card.dataset.summary}`;
+      const ok = (!q || hay.includes(q)) && (!g || card.dataset.group === g);
+      card.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    if (count) count.textContent = `${shown} tool${shown === 1 ? "" : "s"}`;
+  };
+  query?.addEventListener("input", apply);
+  group?.addEventListener("change", apply);
+</script>

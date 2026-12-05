@@ -1,0 +1,36 @@
+---
+import AffiliateSlot from "./AffiliateSlot.astro";
+import { sites } from "../config";
+import { groupById, relatedTools, type Tool } from "../lib/tools";
+interface Props { tool: Tool }
+const { tool } = Astro.props;
+const group = groupById(tool.group);
+const related = relatedTools(tool);
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> / <a href={`/groups/${tool.group}/`}>{group?.name}</a> / <span>{tool.name}</span>
+</nav>
+<h1>{tool.name}</h1>
+<p class="lede">{tool.summary}</p>
+<div class="tool-app" id="tool-app" data-tool={tool.slug}>
+  <p class={tool.sends ? "note-net" : "note-local"}>{tool.sends ?? "Nothing you type is sent. The work stays in this browser."}</p>
+  <slot />
+</div>
+{tool.group === "ai" && (
+  <aside class="block note">
+    <p>Longer write-ups of models are on <a href={sites.aiModelReviewHub} rel="noopener" target="_blank">AI Model Review Hub</a>.</p>
+    <AffiliateSlot id="ai-starter-pack" />
+  </aside>
+)}
+{tool.group === "privacy" && (
+  <p>For a setup that keeps more of your browsing on your own machine, see <a href={sites.privateAsync} rel="noopener" target="_blank">PrivateAsync</a>.</p>
+)}
+<h2>How to use it</h2>
+<ol>
+  {tool.steps.map((step) => <li>{step}</li>)}
+</ol>
+{tool.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+<h2>Related tools</h2>
+<ul class="chips">
+  {related.map((item) => <li><a href={`/tools/${item.slug}/`}>{item.name}</a></li>)}
+</ul>

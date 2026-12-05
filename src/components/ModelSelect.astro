@@ -1,0 +1,12 @@
+---
+import { models } from "../data/models";
+interface Props { label?: string }
+const { label = "Model" } = Astro.props;
+---
+<label>{label}
+  <select name="model">
+    {models.map((model) => (
+      <option value={model.id}>{model.provider} · {model.name}{model.deprecated ? " (deprecated)" : ""}</option>
+    ))}
+  </select>
+</label>

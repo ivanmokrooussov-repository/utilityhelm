@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteName } from "../config";
+---
+<Base title={`Page not found | ${siteName}`} description={`That page is not on ${siteName}.`}>
+  <h1>Page not found</h1>
+  <p class="lede">That address is not one of the tools.</p>
+  <p><a class="btn" href="/tools/">Browse the tools</a></p>
+</Base>
