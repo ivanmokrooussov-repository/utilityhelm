@@ -29,4 +29,6 @@ const list = toolsInGroup(group.id);
     ))}
   </ul>
   {group.id === "seo" && <RecommendedTools ids={["mangools", "seranking"]} />}
+  {group.id === "domain" && <RecommendedTools ids={["namecheap"]} lead="Registering a domain?" />}
+  {group.id === "privacy" && <RecommendedTools ids={["nordpass"]} lead="Want to store strong passwords?" />}
 </Base>

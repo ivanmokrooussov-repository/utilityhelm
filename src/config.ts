@@ -35,6 +35,10 @@ export const affiliateLinks: Record<string, string | null> = {
   mangools: "https://mangools.com#a6b1474db6aee0897b377a64f",
   /** SE Ranking tracking link. Content links only — not for paid ads. */
   seranking: "https://seranking.com/?ga=5366844&source=link",
+  /** Namecheap tracking link via Impact. Content links only — not for paid ads. */
+  namecheap: "https://namecheap.pxf.io/c/8332463/1632743/5618",
+  /** NordPass tracking link on Nord's affiliate network. Content links only — not for paid ads. */
+  nordpass: "https://go.nordpass.io/aff_c?offer_id=488&aff_id=162936&url_id=9356",
   "dns-lookup": null,
   "rdap-lookup": null,
   "email-auth": null,
@@ -73,13 +77,28 @@ export const affiliateLinks: Record<string, string | null> = {
 export const affiliateLabels: Record<string, string> = {
   mangools: "Mangools",
   seranking: "SE Ranking",
+  namecheap: "Namecheap",
+  nordpass: "NordPass",
   "ai-starter-pack": "AI model starter pack ($2.99)",
 };
+
+/**
+ * Outbound earning link for a slot. Visit buttons and other earning links
+ * use this so the URL stays in `affiliateLinks` and the anchor is
+ * `rel="sponsored noopener"`. A null or blank URL returns null and renders nothing.
+ */
+export function visitLink(id: string): { href: string; label: string; rel: "sponsored noopener" } | null {
+  const href = affiliateLinks[id]?.trim() ?? "";
+  if (!href) return null;
+  return { href, label: affiliateLabels[id] ?? id, rel: "sponsored noopener" };
+}
 
 /** Neutral one-line descriptions. No prices, rankings, or performance claims. */
 export const affiliateBlurbs: Record<string, string> = {
   mangools: "Beginner-friendly SEO tools, including KWFinder.",
   seranking: "All-in-one SEO platform for rank tracking and site audits.",
+  namecheap: "Domain registrar for registering domain names.",
+  nordpass: "Password management tool that stores passwords, passkeys, and payment details.",
 };
 
 export const affiliateDisclosure =

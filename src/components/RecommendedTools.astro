@@ -1,20 +1,21 @@
 ---
-import { affiliateBlurbs, affiliateDisclosure, affiliateLabels, affiliateLinks } from "../config";
-interface Props { ids: string[] }
-const { ids } = Astro.props;
+import { affiliateBlurbs, affiliateDisclosure, visitLink } from "../config";
+interface Props { ids: string[]; lead?: string }
+const { ids, lead } = Astro.props;
 const items = ids.flatMap((id) => {
-  const href = affiliateLinks[id]?.trim() ?? "";
-  if (!href) return [];
-  return [{ href, label: affiliateLabels[id] ?? id, blurb: affiliateBlurbs[id] ?? "" }];
+  const link = visitLink(id);
+  if (!link) return [];
+  return [{ ...link, blurb: affiliateBlurbs[id] ?? "" }];
 });
 ---
 {items.length > 0 && (
   <aside class="recommend">
     <h2>Recommended tools</h2>
+    {lead && <p class="recommend-lead">{lead}</p>}
     <ul>
       {items.map((item) => (
         <li>
-          <a href={item.href} rel="sponsored noopener" target="_blank">{item.label}</a>
+          <a href={item.href} rel={item.rel} target="_blank">{item.label}</a>
           <span class="aff">affiliate</span>
           {item.blurb && <span class="recommend-blurb">{item.blurb}</span>}
         </li>
