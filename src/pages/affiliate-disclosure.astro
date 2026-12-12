@@ -1,9 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import { affiliateBlurbs, affiliateLabels, affiliateLinks, siteName } from "../config";
-const active = Object.entries(affiliateLinks).flatMap(([id, href]) => {
-  const url = href?.trim();
-  return url ? [{ id, url, label: affiliateLabels[id] ?? id, blurb: affiliateBlurbs[id] ?? "" }] : [];
+import { affiliateBlurbs, affiliateLinks, siteName, visitLink } from "../config";
+const active = Object.keys(affiliateLinks).flatMap((id) => {
+  const link = visitLink(id);
+  return link ? [{ ...link, blurb: affiliateBlurbs[id] ?? "" }] : [];
 });
 ---
 <Base title={`Affiliate disclosure | ${siteName}`} description={`When a ${siteName} link is labelled affiliate, we may earn a commission. Tool results do not change.`}>
@@ -20,7 +20,7 @@ const active = Object.entries(affiliateLinks).flatMap(([id, href]) => {
       <ul>
         {active.map((item) => (
           <li>
-            <a href={item.url} rel="sponsored noopener" target="_blank">{item.label}</a>
+            <a href={item.href} rel={item.rel} target="_blank">{item.label}</a>
             {item.blurb ? <span> — {item.blurb}</span> : null}
           </li>
         ))}

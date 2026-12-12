@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { affiliateLinks, visitLink } from "../src/config.ts";
 import { modelById } from "../src/data/models.ts";
 import { explainCron, nextRuns, parseCron } from "../src/lib/cron.ts";
 import { parsePublicHost } from "../src/lib/hosts.ts";
@@ -8,6 +9,28 @@ import { parseSpf } from "../src/lib/mail.ts";
 import { quote } from "../src/lib/pricing.ts";
 import { decidePath, parseRobots } from "../src/lib/robots.ts";
 import { countText } from "../src/lib/text.ts";
+
+describe("affiliate links", () => {
+  it("keeps the approved Namecheap and NordPass URLs exact", () => {
+    assert.equal(affiliateLinks.namecheap, "https://namecheap.pxf.io/c/8332463/1632743/5618");
+    assert.equal(affiliateLinks.nordpass, "https://go.nordpass.io/aff_c?offer_id=488&aff_id=162936&url_id=9356");
+    const namecheap = visitLink("namecheap");
+    const nordpass = visitLink("nordpass");
+    assert.equal(namecheap?.href, "https://namecheap.pxf.io/c/8332463/1632743/5618");
+    assert.equal(nordpass?.href, "https://go.nordpass.io/aff_c?offer_id=488&aff_id=162936&url_id=9356");
+    assert.equal(namecheap?.rel, "sponsored noopener");
+    assert.equal(nordpass?.rel, "sponsored noopener");
+    assert.equal(namecheap?.label, "Namecheap");
+    assert.equal(nordpass?.label, "NordPass");
+  });
+
+  it("renders no visit link for a null slot", () => {
+    assert.equal(affiliateLinks["dns-lookup"], null);
+    assert.equal(affiliateLinks["password-generator"], null);
+    assert.equal(visitLink("dns-lookup"), null);
+    assert.equal(visitLink("password-generator"), null);
+  });
+});
 
 describe("prices", () => {
   it("prices short-context GPT-6 Luna tokens", () => {

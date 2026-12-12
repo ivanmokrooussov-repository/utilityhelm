@@ -7,6 +7,8 @@ interface Props { tool: Tool }
 const { tool } = Astro.props;
 const group = groupById(tool.group);
 const related = relatedTools(tool);
+const namecheapHere = tool.slug === "dns-lookup" || tool.slug === "rdap-lookup";
+const nordpassHere = tool.slug === "password-generator" || tool.slug === "password-check";
 ---
 <nav class="crumbs" aria-label="Breadcrumb">
   <a href="/">Home</a> / <a href={`/groups/${tool.group}/`}>{group?.name}</a> / <span>{tool.name}</span>
@@ -32,6 +34,8 @@ const related = relatedTools(tool);
 </ol>
 {tool.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
 {tool.group === "seo" && <RecommendedTools ids={["mangools", "seranking"]} />}
+{namecheapHere && <RecommendedTools ids={["namecheap"]} lead="Registering a domain?" />}
+{nordpassHere && <RecommendedTools ids={["nordpass"]} lead="Want to store strong passwords?" />}
 <h2>Related tools</h2>
 <ul class="chips">
   {related.map((item) => <li><a href={`/tools/${item.slug}/`}>{item.name}</a></li>)}
