@@ -1,6 +1,6 @@
 # UtilityHelm
 
-UtilityHelm is a static site of small utilities that run in the browser: DNS and registration lookups, SEO previews, AI API prices, password tools, and everyday developer helpers. After you build it, the site is a folder of plain files. There is no server to run, no accounts, and no tracking script.
+UtilityHelm is a static site of small utilities that run in the browser: DNS and registration lookups, SEO previews, AI API prices, password tools, and everyday developer helpers. After you build it, the site is a folder of plain files. There is no server to run and no accounts. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
 
 The public address is set to [https://utilityhelm.pages.dev](https://utilityhelm.pages.dev). The site is not live until it is published. Nothing in this repository deploys it.
 
@@ -121,7 +121,7 @@ Publishing, when that happens, matches IndexHelm: Cloudflare Pages by **Direct U
 2. In this folder, run `npm install`, then `npm run build`.
 3. In the Cloudflare dashboard, open the Pages project and upload the **contents** of the `dist` folder (Direct Upload).
 4. Leave environment variables empty. The site does not use any.
-5. Do not turn on Cloudflare Web Analytics, and do not paste a tracking snippet. The site has no tracking scripts and no cookies of its own.
+5. Cloudflare Web Analytics is already in `src/layouts/Base.astro`. It sets no cookies and does not track visitors across sites. Do not paste a second snippet.
 
 There is no build command and no output-directory setting on Cloudflare's side when you use Direct Upload. The output directory matters only on your computer: it is `dist`.
 
