@@ -1,0 +1,10 @@
+---
+import { helmHubUrl, brandFamilyAfter, brandFamilyBefore, brandFamilyLink, brandLead, brandNotHelm, brandOffer } from "../lib/brand";
+---
+<section class="brand-block">
+  <p>{brandLead} {brandNotHelm}</p>
+  <p>{brandOffer()}</p>
+  <p>
+    {brandFamilyBefore}<a href={helmHubUrl} rel="noopener" target="_blank">{brandFamilyLink}</a>{brandFamilyAfter}
+  </p>
+</section>

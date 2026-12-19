@@ -1,0 +1,27 @@
+---
+import { tableChecked, type Cell } from "../data/guides";
+interface Props { columns: string[]; rows: Cell[][] }
+const { columns, rows } = Astro.props;
+const text = (cell: Cell) => (typeof cell === "string" ? cell : cell.label);
+---
+<div class="table-scroll">
+  <table class="compare">
+    <caption>{tableChecked}</caption>
+    <thead>
+      <tr>{columns.map((column) => <th>{column}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          {row.map((cell) => (
+            <td>
+              {typeof cell === "string" ? text(cell) : (
+                <a href={cell.href} rel={cell.href.startsWith("http") ? "noopener" : undefined} target={cell.href.startsWith("http") ? "_blank" : undefined}>{cell.label}</a>
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

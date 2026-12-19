@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
+import { siteName, siteUrl } from "../../config";
+import { guideCheckedOn, guides } from "../../data/guides";
+import { articleStructuredData } from "../../lib/schema";
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const pageUrl = `${siteUrl}/guides/${guide.slug}/`;
+const jsonLd = articleStructuredData({ title: guide.title, verdict: guide.verdict, url: pageUrl });
+---
+<Base title={`${guide.title} – ${siteName} (utilityhelm.pages.dev)`} description={guide.description} jsonLd={jsonLd}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{guide.title}</span></nav>
+  <p class="eyebrow">{guide.kind}</p>
+  <h1>{guide.title}</h1>
+  <p class="small">{guideCheckedOn}</p>
+  <p class="verdict">{guide.verdict}</p>
+  <h2>Comparison</h2>
+  <ComparisonTable columns={guide.columns} rows={guide.rows} />
+  {guide.sections.map((section) => (
+    <section>
+      <h2>{section.heading}</h2>
+      {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+  ))}
+  <h2>Related</h2>
+  <ul class="links">
+    {guide.related.map((item) => (
+      <li><a href={item.href} rel={item.href.startsWith("http") ? "noopener" : undefined} target={item.href.startsWith("http") ? "_blank" : undefined}>{item.label}</a></li>
+    ))}
+  </ul>
+</Base>

@@ -2,11 +2,16 @@
 import AffiliateSlot from "./AffiliateSlot.astro";
 import RecommendedTools from "./RecommendedTools.astro";
 import { sites } from "../config";
+import { answerBySlug } from "../data/answers";
+import { guidesForTool } from "../data/guides";
 import { groupById, relatedTools, type Tool } from "../lib/tools";
 interface Props { tool: Tool }
 const { tool } = Astro.props;
 const group = groupById(tool.group);
 const related = relatedTools(tool);
+const answer = answerBySlug.get(tool.slug);
+if (!answer) throw new Error(`Missing answer page content for ${tool.slug}`);
+const relatedGuides = guidesForTool(tool.slug);
 const namecheapHere = tool.slug === "dns-lookup" || tool.slug === "rdap-lookup";
 const nordpassHere = tool.slug === "password-generator" || tool.slug === "password-check";
 ---
@@ -15,6 +20,7 @@ const nordpassHere = tool.slug === "password-generator" || tool.slug === "passwo
 </nav>
 <h1>{tool.name}</h1>
 <p class="lede">{tool.summary}</p>
+<p class="answer">{answer.answer}</p>
 <div class="tool-app" id="tool-app" data-tool={tool.slug}>
   <p class={tool.sends ? "note-net" : "note-local"}>{tool.sends ?? "Nothing you type is sent. The work stays in this browser."}</p>
   <slot />
@@ -28,6 +34,9 @@ const nordpassHere = tool.slug === "password-generator" || tool.slug === "passwo
 {tool.group === "privacy" && (
   <p>For a setup that keeps more of your browsing on your own machine, see <a href={sites.privateAsync} rel="noopener" target="_blank">PrivateAsync</a>.</p>
 )}
+<h2>Worked example</h2>
+<p>{answer.exampleIntro}</p>
+<pre class="record">{answer.example}</pre>
 <h2>How to use it</h2>
 <ol>
   {tool.steps.map((step) => <li>{step}</li>)}
@@ -36,7 +45,24 @@ const nordpassHere = tool.slug === "password-generator" || tool.slug === "passwo
 {tool.group === "seo" && <RecommendedTools ids={["mangools", "seranking"]} />}
 {namecheapHere && <RecommendedTools ids={["namecheap"]} lead="Registering a domain?" />}
 {nordpassHere && <RecommendedTools ids={["nordpass"]} lead="Want to store strong passwords?" />}
+<h2>Questions</h2>
+<div class="faq">
+  {answer.faqs.map((faq) => (
+    <div>
+      <h3>{faq.question}</h3>
+      <p>{faq.answer}</p>
+    </div>
+  ))}
+</div>
 <h2>Related tools</h2>
 <ul class="chips">
   {related.map((item) => <li><a href={`/tools/${item.slug}/`}>{item.name}</a></li>)}
 </ul>
+{relatedGuides.length > 0 && (
+  <>
+    <h2>Guides</h2>
+    <ul class="links">
+      {relatedGuides.map((guide) => <li><a href={`/guides/${guide.slug}/`}>{guide.title}</a></li>)}
+    </ul>
+  </>
+)}

@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { group } = Astro.props;
 const list = toolsInGroup(group.id);
 ---
-<Base title={`${group.name} | ${siteName}`} description={group.blurb}>
+<Base title={`${group.name} – ${siteName} (utilityhelm.pages.dev)`} description={group.blurb}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{group.name}</span></nav>
   <h1>{group.name}</h1>
   <p class="lede">{group.blurb}</p>
