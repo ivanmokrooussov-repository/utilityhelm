@@ -152,6 +152,24 @@ table.prices button.linkish { background: none; color: var(--navy); border: 0; p
 .recommend-blurb { display: block; color: var(--muted); font-size: .92rem; }
 .recommend .small { margin: 0; }
 .src { display: block; font-size: .84rem; color: var(--muted); margin-top: .15rem; }
+.brand-block, .verdict {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+  max-width: 46rem;
+}
+.brand-block p, .verdict { margin: .45rem 0; }
+.brand-block p:first-child, .verdict { margin-top: 0; }
+.brand-block p:last-child { margin-bottom: 0; }
+.answer { max-width: 46rem; font-size: 1.08rem; }
+.faq h3 { font-size: 1.05rem; margin-top: 1.1rem; }
+.faq p { margin: .3rem 0 0; }
+table.compare { border-collapse: collapse; width: 100%; background: var(--panel); font-size: .95rem; }
+table.compare caption { caption-side: top; text-align: left; font-weight: 700; padding: .7rem .8rem; color: var(--navy); background: var(--teal-soft); }
+table.compare th, table.compare td { text-align: left; padding: .65rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.compare th { background: #eef3f8; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 
 @media (max-width: 860px) {
   .stats { grid-template-columns: repeat(2, 1fr); }

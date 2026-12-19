@@ -15,10 +15,23 @@ export const contactUrl = "https://mokrooussov.gumroad.com";
 
 /** Sibling sites. These are not affiliate links. */
 export const sites = {
+  helmHub: "https://helmhub.pages.dev",
+  dataHelm: "https://datahelm.pages.dev",
+  statusHelm: "https://statushelm.pages.dev",
+  recordHelm: "https://recordhelm.pages.dev",
   indexHelm: "https://indexhelm.pages.dev",
   aiModelReviewHub: "https://ai-model-review-hub.pages.dev",
   privateAsync: "https://privateasync.pages.dev",
 } as const;
+
+/**
+ * Profiles that already appear in this repo or on the live site.
+ * There is no social account or directory listing for UtilityHelm here.
+ * The publisher page is the contact link already used on About.
+ */
+export const sameAsLinks = [contactUrl] as const;
+
+export const alternateNames = ["Utility Helm", "utilityhelm.pages.dev", "UtilityHelm free browser tools"] as const;
 
 /**
  * Earning URLs, keyed by a slot id. Tool slots stay null until a program

@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { guides } from "../../data/guides";
+---
+<Base title={`Guides – ${siteName} (utilityhelm.pages.dev)`} description="Best-free, alternatives, and versus pages for UtilityHelm's browser tools, each with a short verdict and a comparison table.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Guides</span></nav>
+  <h1>Guides</h1>
+  <p class="lede">Short answers in the shapes comparison pages use: best free, alternatives, and versus. Each one opens with a verdict. The table is marked Checked December 2026.</p>
+  <ul class="tool-grid">
+    {guides.map((guide) => (
+      <li>
+        <a href={`/guides/${guide.slug}/`}>
+          <span class="glyph">{guide.kind}</span>
+          <strong>{guide.title}</strong>
+          <span>{guide.verdict}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

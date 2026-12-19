@@ -2,24 +2,20 @@
 import Base from "../../layouts/Base.astro";
 import ToolFrame from "../../components/ToolFrame.astro";
 import ToolBody from "../../components/ToolBody.astro";
-import { siteName, siteUrl } from "../../config";
+import { siteName } from "../../config";
+import { answerBySlug } from "../../data/answers";
 import { groupById, tools } from "../../lib/tools";
+import { toolStructuredData } from "../../lib/schema";
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
 }
 const { tool } = Astro.props;
 const group = groupById(tool.group);
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-    { "@type": "ListItem", position: 2, name: group?.name ?? "Tools", item: `${siteUrl}/groups/${tool.group}/` },
-    { "@type": "ListItem", position: 3, name: tool.name, item: `${siteUrl}/tools/${tool.slug}/` },
-  ],
-};
+const answer = answerBySlug.get(tool.slug);
+if (!answer) throw new Error(`Missing answer page content for ${tool.slug}`);
+const jsonLd = toolStructuredData(tool, answer, group?.name ?? "Tools");
 ---
-<Base title={`${tool.name} | ${siteName}`} description={tool.summary} jsonLd={jsonLd}>
+<Base title={`${tool.name} – ${siteName} (utilityhelm.pages.dev)`} description={answer.answer} jsonLd={jsonLd}>
   <ToolFrame tool={tool}>
     <ToolBody tool={tool} />
   </ToolFrame>
