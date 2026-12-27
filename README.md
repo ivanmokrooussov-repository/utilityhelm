@@ -96,6 +96,7 @@ The visit link then uses that URL, shows an "affiliate" label, and sets `rel="sp
 - `public` — the icon, `og-sun-v1.png`, `robots.txt`, `llms.txt`, the IndexNow key file, and the extra response headers.
 - `scripts/write-dataset.ts` — writes the JSON and CSV price files into `public/data` during the build.
 - `scripts/submit-indexnow.mjs` — submits sitemap URLs to IndexNow. Do not run it unless you intend to notify IndexNow.
+- `cli/` — `utilityhelm-json`, a Python 3.9+ command-line JSON checker and formatter. It is not part of the static site. See [cli/README.md](cli/README.md). The browser tool is [https://utility.helmhubtools.com/tools/json-formatter/](https://utility.helmhubtools.com/tools/json-formatter/).
 
 `src/layouts` is the frame around every page. `src/styles` is how the site looks.
 
@@ -116,6 +117,14 @@ npm run preview
 ```
 
 `npm run dev` is only for editing on your own computer.
+
+The command-line JSON checker lives in `cli/`. It is a separate Python package and is not copied into `dist`:
+
+```bash
+python3 -m pip install ./cli
+python3 -m unittest discover -s cli/tests -v
+utilityhelm-json --help
+```
 
 ## IndexNow
 

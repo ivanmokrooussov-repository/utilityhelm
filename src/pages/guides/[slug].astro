@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import ComparisonTable from "../../components/ComparisonTable.astro";
 import { siteName, siteUrl } from "../../config";
 import { guideLastmod, guideCheckedLabel, guides } from "../../data/guides";
+import { renderInlineLinks } from "../../lib/format";
 import { articleStructuredData } from "../../lib/schema";
 export function getStaticPaths() {
   return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
@@ -31,7 +32,7 @@ const jsonLd = articleStructuredData({
   {guide.sections.map((section) => (
     <section>
       <h2>{section.heading}</h2>
-      {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      {section.paragraphs.map((paragraph) => <p set:html={renderInlineLinks(paragraph)} />)}
     </section>
   ))}
   <h2>Related</h2>

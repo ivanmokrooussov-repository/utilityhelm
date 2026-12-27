@@ -1,3 +1,9 @@
 node_modules
 dist
 .astro
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+cli/dist/
+cli/build/
