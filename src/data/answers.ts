@@ -919,7 +919,7 @@ The next eight runs are calculated from your clock, in local time, and also show
     answer:
       "The QR tool draws a code from the text you type and downloads it as a PNG that should scan back to that same text. Very long text can exceed the error-correction level you picked. It runs in your browser, and nothing you type or choose is uploaded.",
     exampleIntro: "The download includes the quiet margin drawn around the modules. No shortening service is used.",
-    example: `Text: https://utilityhelm.pages.dev/
+    example: `Text: https://utility.helmhubtools.com/
 Error correction: M
 
 The canvas is drawn in the browser at 320 pixels with a margin of 2 modules.

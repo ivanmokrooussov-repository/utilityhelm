@@ -11,7 +11,7 @@ const { guide } = Astro.props;
 const pageUrl = `${siteUrl}/guides/${guide.slug}/`;
 const jsonLd = articleStructuredData({ title: guide.title, verdict: guide.verdict, url: pageUrl });
 ---
-<Base title={`${guide.title} – ${siteName} (utilityhelm.pages.dev)`} description={guide.description} jsonLd={jsonLd}>
+<Base title={`${guide.title} – ${siteName} (utility.helmhubtools.com)`} description={guide.description} jsonLd={jsonLd}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{guide.title}</span></nav>
   <p class="eyebrow">{guide.kind}</p>
   <h1>{guide.title}</h1>

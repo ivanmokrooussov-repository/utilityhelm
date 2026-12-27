@@ -30,7 +30,7 @@ describe("brand block", () => {
     for (const node of graph["@graph"] as Record<string, unknown>[]) {
       assert.deepEqual(node.sameAs, [contactUrl]);
       assert.ok(Array.isArray(node.alternateName));
-      assert.ok((node.alternateName as string[]).includes("utilityhelm.pages.dev"));
+      assert.ok((node.alternateName as string[]).includes("utility.helmhubtools.com"));
     }
     assert.equal(encoded.includes("x.com"), false);
     assert.equal(encoded.includes("twitter.com"), false);
@@ -105,12 +105,12 @@ describe("preserved tracking and affiliates", () => {
   });
 
   it("links the family sites from config", () => {
-    assert.equal(sites.helmHub, "https://helmhub.pages.dev");
-    assert.equal(sites.dataHelm, "https://datahelm.pages.dev");
-    assert.equal(sites.statusHelm, "https://statushelm.pages.dev");
-    assert.equal(sites.recordHelm, "https://recordhelm.pages.dev");
-    assert.equal(sites.indexHelm, "https://indexhelm.pages.dev");
-    assert.equal(sites.privateAsync, "https://privateasync.pages.dev");
-    assert.equal(sites.aiModelReviewHub, "https://ai-model-review-hub.pages.dev");
+    assert.equal(sites.helmHub, "https://helmhubtools.com");
+    assert.equal(sites.dataHelm, "https://data.helmhubtools.com");
+    assert.equal(sites.statusHelm, "https://status.helmhubtools.com");
+    assert.equal(sites.recordHelm, "https://record.helmhubtools.com");
+    assert.equal(sites.indexHelm, "https://index.helmhubtools.com");
+    assert.equal(sites.privateAsync, "https://async.helmhubtools.com");
+    assert.equal(sites.aiModelReviewHub, "https://ai.helmhubtools.com");
   });
 });

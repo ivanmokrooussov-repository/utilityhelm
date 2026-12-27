@@ -9,19 +9,19 @@ export const siteName = "UtilityHelm";
 export const tagline = "Free browser tools for DNS, SEO, AI costs, and everyday developer work";
 
 /** Keep this in sync with `site` in astro.config.mjs. No trailing slash. */
-export const siteUrl = "https://utilityhelm.pages.dev";
+export const siteUrl = "https://utility.helmhubtools.com";
 
 export const contactUrl = "https://mokrooussov.gumroad.com";
 
 /** Sibling sites. These are not affiliate links. */
 export const sites = {
-  helmHub: "https://helmhub.pages.dev",
-  dataHelm: "https://datahelm.pages.dev",
-  statusHelm: "https://statushelm.pages.dev",
-  recordHelm: "https://recordhelm.pages.dev",
-  indexHelm: "https://indexhelm.pages.dev",
-  aiModelReviewHub: "https://ai-model-review-hub.pages.dev",
-  privateAsync: "https://privateasync.pages.dev",
+  helmHub: "https://helmhubtools.com",
+  dataHelm: "https://data.helmhubtools.com",
+  statusHelm: "https://status.helmhubtools.com",
+  recordHelm: "https://record.helmhubtools.com",
+  indexHelm: "https://index.helmhubtools.com",
+  aiModelReviewHub: "https://ai.helmhubtools.com",
+  privateAsync: "https://async.helmhubtools.com",
 } as const;
 
 /**
@@ -31,7 +31,7 @@ export const sites = {
  */
 export const sameAsLinks = [contactUrl] as const;
 
-export const alternateNames = ["Utility Helm", "utilityhelm.pages.dev", "UtilityHelm free browser tools"] as const;
+export const alternateNames = ["Utility Helm", "utility.helmhubtools.com", "UtilityHelm free browser tools"] as const;
 
 /**
  * Earning URLs, keyed by a slot id. Tool slots stay null until a program

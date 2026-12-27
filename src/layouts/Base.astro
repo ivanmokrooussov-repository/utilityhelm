@@ -7,7 +7,7 @@ interface Props { title: string; description: string; jsonLd?: Record<string, un
 const { title, description, jsonLd, wide } = Astro.props;
 const jsonLdBlocks = jsonLd == null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 const canonical = new URL(Astro.url.pathname, Astro.site ?? siteUrl).href;
-const image = "https://utilityhelm.pages.dev/og-sun-v1.png";
+const image = "https://utility.helmhubtools.com/og-sun-v1.png";
 const imageAlt = `${siteName}. Free web tools that run right in your browser.`;
 ---
 <!doctype html>

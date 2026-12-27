@@ -2,9 +2,9 @@
 
 UtilityHelm is a static site of small utilities that run in the browser: DNS and registration lookups, SEO previews, AI API prices, password tools, and everyday developer helpers. After you build it, the site is a folder of plain files. There is no server to run and no accounts. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
 
-The public address is set to [https://utilityhelm.pages.dev](https://utilityhelm.pages.dev). The site is not live until it is published. Nothing in this repository deploys it.
+The public address is set to [https://utility.helmhubtools.com](https://utility.helmhubtools.com). The site is not live until it is published. Nothing in this repository deploys it.
 
-The link-preview image is `public/og-sun-v1.png`. Every page points `og:image` and `twitter:image` at `https://utilityhelm.pages.dev/og-sun-v1.png`.
+The link-preview image is `public/og-sun-v1.png`. Every page points `og:image` and `twitter:image` at `https://utility.helmhubtools.com/og-sun-v1.png`.
 
 ## The tools
 
@@ -113,7 +113,7 @@ npm run preview
 
 ## Cloudflare Pages
 
-The public address in the config is [https://utilityhelm.pages.dev](https://utilityhelm.pages.dev). The site is not live until it is published.
+The public address in the config is [https://utility.helmhubtools.com](https://utility.helmhubtools.com). The site is not live until it is published.
 
 Publishing, when that happens, matches IndexHelm: Cloudflare Pages by **Direct Upload** of the `dist` folder. The project is not Git-connected. Cloudflare does not build this site from GitHub. You build on your computer and upload the result.
 
@@ -136,6 +136,6 @@ The public address is set in two places. If you use a different domain, change b
 - `site` in `astro.config.mjs`
 - `siteUrl` in `src/config.ts`
 
-The social image URL in `src/layouts/Base.astro` is the full `https://utilityhelm.pages.dev/og-sun-v1.png` address. Change that too if the domain changes.
+The social image URL in `src/layouts/Base.astro` is the full `https://utility.helmhubtools.com/og-sun-v1.png` address. Change that too if the domain changes.
 
 Contact already points at `https://mokrooussov.gumroad.com`. Change `contactUrl` in `src/config.ts` if that address changes.

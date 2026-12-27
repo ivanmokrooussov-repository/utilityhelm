@@ -6,7 +6,7 @@ export const brandLead = "UtilityHelm is a free website that offers small tools 
 
 /** Kept separate so a reader does not confuse this site with Kubernetes Helm. */
 export const brandNotHelm =
-  "It is a website of free browser tools at utilityhelm.pages.dev, not the Kubernetes package manager named Helm.";
+  "It is a website of free browser tools at utility.helmhubtools.com, not the Kubernetes package manager named Helm.";
 
 /** The site does not name a person as the maker, so the block names the family instead. */
 export const brandFamilyBefore = "UtilityHelm is part of the ";
