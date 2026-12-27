@@ -191,5 +191,6 @@ describe("growth files and dataset", () => {
     assert.equal(lastmodForPath("/guides/format-and-validate-json/"), "2026-12-27");
     assert.equal(lastmodForPath("/tools/base64/"), "2026-12-19");
     assert.equal(lastmodForPath("/tools/json-formatter/"), "2026-12-27");
+    assert.match(guide, /https:\/\/ai\.helmhubtools\.com\/guides\/gemini-price-change-january-2027\//);
   });
 });

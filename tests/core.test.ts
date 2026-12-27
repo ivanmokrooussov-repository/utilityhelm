@@ -8,6 +8,7 @@ import { parseHeaderDump } from "../src/lib/httpparse.ts";
 import { parseSpf } from "../src/lib/mail.ts";
 import { quote } from "../src/lib/pricing.ts";
 import { decidePath, parseRobots } from "../src/lib/robots.ts";
+import { renderInlineLinks } from "../src/lib/format.ts";
 import { countText } from "../src/lib/text.ts";
 
 describe("affiliate links", () => {
@@ -126,5 +127,16 @@ describe("text and hosts", () => {
   it("reduces a URL to its hostname and blocks loopback", () => {
     assert.equal(parsePublicHost("https://Cloudflare.com/path"), "cloudflare.com");
     assert.throws(() => parsePublicHost("http://127.0.0.1"), /public hostname/);
+  });
+
+  it("turns a markdown https link into an escaped anchor", () => {
+    const html = renderInlineLinks(
+      'See [Gemini price change in January 2027](https://ai.helmhubtools.com/guides/gemini-price-change-january-2027/).',
+    );
+    assert.equal(
+      html,
+      'See <a href="https://ai.helmhubtools.com/guides/gemini-price-change-january-2027/" rel="noopener" target="_blank">Gemini price change in January 2027</a>.',
+    );
+    assert.equal(renderInlineLinks("1 < 2"), "1 &lt; 2");
   });
 });

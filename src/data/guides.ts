@@ -355,7 +355,7 @@ export const guides: Guide[] = [
       {
         heading: "Rates that change with size or date",
         paragraphs: [
-          "OpenAI's page says that above 272,000 input tokens, Long rates apply to the whole request. For GPT-6 Luna those Long rates are 0.20 USD input and 0.75 USD output. Claude Haiku 5.5 moves to 0.50 USD input and 2.50 USD output when the prompt is over 100,000 tokens. Google's page lists Gemini 3.8 Flash and Gemini 3.6 Flash at 0.75 USD input and 3.75 USD output through December 31, 2026, and at 1.50 USD input and 7.50 USD output starting January 1, 2027. Output prices on the Gemini rows include thinking tokens.",
+          "OpenAI's page says that above 272,000 input tokens, Long rates apply to the whole request. For GPT-6 Luna those Long rates are 0.20 USD input and 0.75 USD output. Claude Haiku 5.5 moves to 0.50 USD input and 2.50 USD output when the prompt is over 100,000 tokens. Google's page lists Gemini 3.8 Flash and Gemini 3.6 Flash at 0.75 USD input and 3.75 USD output through December 31, 2026, and at 1.50 USD input and 7.50 USD output starting January 1, 2027. Output prices on the Gemini rows include thinking tokens. The January rates are explained in [Gemini price change in January 2027](https://ai.helmhubtools.com/guides/gemini-price-change-january-2027/).",
           "Older Claude rows on the same page are higher than Haiku 5.5's short-prompt rates. Claude Haiku 4.5 is listed at 1 USD input and 5 USD output per million tokens, so it is not repeated below.",
         ],
       },

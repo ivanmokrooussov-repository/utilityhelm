@@ -27,3 +27,11 @@ export function escapeHtml(value: string): string {
     return "&#39;";
   });
 }
+
+/** Turn [label](https://...) in a guide paragraph into a safe outbound link. */
+export function renderInlineLinks(text: string): string {
+  const escaped = escapeHtml(text);
+  return escaped.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (_match, label: string, href: string) => {
+    return `<a href="${href}" rel="noopener" target="_blank">${label}</a>`;
+  });
+}
