@@ -2,22 +2,30 @@
 import Base from "../../layouts/Base.astro";
 import ComparisonTable from "../../components/ComparisonTable.astro";
 import { siteName, siteUrl } from "../../config";
-import { guideCheckedOn, guides } from "../../data/guides";
+import { guideCheckedOn, guides, howToCheckedOn } from "../../data/guides";
 import { articleStructuredData } from "../../lib/schema";
 export function getStaticPaths() {
   return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
 }
 const { guide } = Astro.props;
 const pageUrl = `${siteUrl}/guides/${guide.slug}/`;
-const jsonLd = articleStructuredData({ title: guide.title, verdict: guide.verdict, url: pageUrl });
+const howTo = guide.kind === "How to";
+const checked = howTo || guide.slug === "cheapest-llm-api" ? howToCheckedOn : guideCheckedOn;
+const jsonLd = articleStructuredData({
+  title: guide.title,
+  verdict: guide.verdict,
+  url: pageUrl,
+  datePublished: howTo ? "2026-12-27" : "2026-12-19",
+  dateModified: howTo || guide.slug === "cheapest-llm-api" ? "2026-12-27" : "2026-12-19",
+});
 ---
-<Base title={`${guide.title} – ${siteName} (utility.helmhubtools.com)`} description={guide.description} jsonLd={jsonLd}>
+<Base title={`${guide.title} – ${siteName} (utility.helmhubtools.com)`} description={guide.description} jsonLd={jsonLd} ogType="article">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{guide.title}</span></nav>
   <p class="eyebrow">{guide.kind}</p>
   <h1>{guide.title}</h1>
-  <p class="small">{guideCheckedOn}</p>
+  <p class="small">{checked}</p>
   <p class="verdict">{guide.verdict}</p>
-  <h2>Comparison</h2>
+  <h2>{howTo ? "At a glance" : "Comparison"}</h2>
   <ComparisonTable columns={guide.columns} rows={guide.rows} />
   {guide.sections.map((section) => (
     <section>

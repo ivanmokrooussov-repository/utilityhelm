@@ -2,9 +2,13 @@
 
 UtilityHelm is a static site of small utilities that run in the browser: DNS and registration lookups, SEO previews, AI API prices, password tools, and everyday developer helpers. After you build it, the site is a folder of plain files. There is no server to run and no accounts. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
 
-The public address is set to [https://utility.helmhubtools.com](https://utility.helmhubtools.com). The site is not live until it is published. Nothing in this repository deploys it.
+The live site is [https://utility.helmhubtools.com](https://utility.helmhubtools.com). Ivan publishes it. The source is MIT-licensed; see [LICENSE](LICENSE).
+
+Visitors can format and validate JSON, count tokens, estimate an AI API bill from checked list prices, look up DNS and registration records, preview search snippets and Open Graph tags, generate passwords, and use the other browser tools listed below. Most tools finish on the device. A tool that asks a public service names that service and what is sent.
 
 The link-preview image is `public/og-sun-v1.png`. Every page points `og:image` and `twitter:image` at `https://utility.helmhubtools.com/og-sun-v1.png`.
+
+A machine-readable summary is at [https://utility.helmhubtools.com/llms.txt](https://utility.helmhubtools.com/llms.txt). The checked AI price table is downloadable as [JSON](https://utility.helmhubtools.com/data/ai-api-prices.json) and [CSV](https://utility.helmhubtools.com/data/ai-api-prices.csv).
 
 ## The tools
 
@@ -83,13 +87,15 @@ The visit link then uses that URL, shows an "affiliate" label, and sets `rel="sp
 
 ## The folders
 
-- `src/pages` — the home page, each tool, each group, and the short pages (about, privacy, affiliate disclosure).
+- `src/pages` — the home page, each tool, each group, guides, the price dataset page, and the short pages (about, privacy, affiliate disclosure).
 - `src/components` — the header, the footer, and the tool frame.
 - `src/lib` — parsing and the rules the tools share.
 - `src/data/models.ts` — AI prices and context windows, with source URLs and the checked date.
 - `src/scripts` — the browser code for each tool.
 - `src/config.ts` — the site name, the public address, the contact link, related sites, and `affiliateLinks`.
-- `public` — the icon, `og-sun-v1.png`, `robots.txt`, and the extra response headers.
+- `public` — the icon, `og-sun-v1.png`, `robots.txt`, `llms.txt`, the IndexNow key file, and the extra response headers.
+- `scripts/write-dataset.ts` — writes the JSON and CSV price files into `public/data` during the build.
+- `scripts/submit-indexnow.mjs` — submits sitemap URLs to IndexNow. Do not run it unless you intend to notify IndexNow.
 
 `src/layouts` is the frame around every page. `src/styles` is how the site looks.
 
@@ -111,11 +117,22 @@ npm run preview
 
 `npm run dev` is only for editing on your own computer.
 
+## IndexNow
+
+The key file is `public/124490f06e19182b89a084390bee1214.txt`. After the site is published, the owner can submit the sitemap URLs with:
+
+```bash
+npm run build
+npm run indexnow
+```
+
+That command posts to `https://api.indexnow.org/indexnow`. It is not part of the site build.
+
 ## Cloudflare Pages
 
-The public address in the config is [https://utility.helmhubtools.com](https://utility.helmhubtools.com). The site is not live until it is published.
+The public address in the config is [https://utility.helmhubtools.com](https://utility.helmhubtools.com).
 
-Publishing, when that happens, matches IndexHelm: Cloudflare Pages by **Direct Upload** of the `dist` folder. The project is not Git-connected. Cloudflare does not build this site from GitHub. You build on your computer and upload the result.
+Publishing matches IndexHelm: Cloudflare Pages by **Direct Upload** of the `dist` folder. The project is not Git-connected. Cloudflare does not build this site from GitHub. You build on your computer and upload the result.
 
 1. Install Node.js 22.
 2. In this folder, run `npm install`, then `npm run build`.
@@ -137,5 +154,7 @@ The public address is set in two places. If you use a different domain, change b
 - `siteUrl` in `src/config.ts`
 
 The social image URL in `src/layouts/Base.astro` is the full `https://utility.helmhubtools.com/og-sun-v1.png` address. Change that too if the domain changes.
+
+`public/_redirects` sends `utilityhelm.pages.dev` to the helmhubtools.com address.
 
 Contact already points at `https://mokrooussov.gumroad.com`. Change `contactUrl` in `src/config.ts` if that address changes.

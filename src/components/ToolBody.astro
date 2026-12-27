@@ -205,7 +205,7 @@ const recordTypes = ["A", "AAAA", "CNAME", "MX", "NS", "TXT", "SOA", "CAA", "DS"
 
 {s === "model-prices" && (
   <div>
-    <p class="small">Checked {checkedOn}. Input, cached input, and output are USD per 1,000,000 tokens at the short-context or base rate. Long-context and later calendar rates are in the note, not in these three columns.</p>
+    <p class="small">Checked {checkedOn}. Input, cached input, and output are USD per 1,000,000 tokens at the short-context or base rate. Long-context and later calendar rates are in the note, not in these three columns. Download the same table as <a href="/data/ai-api-prices.json">JSON</a> or <a href="/data/ai-api-prices.csv">CSV</a>.</p>
     <div class="table-scroll">
       <table class="prices">
         <thead>
@@ -313,7 +313,11 @@ const recordTypes = ["A", "AAAA", "CNAME", "MX", "NS", "TXT", "SOA", "CAA", "DS"
   <form data-form>
     <label>JSON <textarea name="text" spellcheck="false"></textarea></label>
     <div class="checks"><label><input type="checkbox" name="sort" /> Sort object keys</label></div>
-    <button type="submit">Format</button>
+    <div class="actions">
+      <button type="submit" name="op" value="format">Format</button>
+      <button type="submit" class="secondary" name="op" value="minify">Minify</button>
+      <button type="button" class="secondary" data-sample>Load sample</button>
+    </div>
   </form>
 )}
 

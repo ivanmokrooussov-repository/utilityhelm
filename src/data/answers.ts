@@ -681,8 +681,8 @@ Canvas button: a short hash of a small drawing, computed here, and not sent.`,
   {
     slug: "json-formatter",
     answer:
-      "The JSON formatter parses text you paste and pretty-prints it with two-space indentation, or it shows the parser error if the text is not JSON. Sorting object keys is optional and changes only the order. It runs in your browser, and nothing you type or choose is uploaded.",
-    exampleIntro: "Paste the input and press Format. Tick Sort object keys for the second result.",
+      "The JSON formatter parses text you paste and pretty-prints it with two-space indentation, minifies it to one line, or shows the parser error if the text is not JSON. Sorting object keys is optional and changes only the order. It runs in your browser, and nothing you type or choose is uploaded.",
+    exampleIntro: "Paste the input and press Format. Tick Sort object keys for the second result. Minify writes the same value on one line.",
     example: `Input
 {"b":1,"a":[true,null]}
 
@@ -702,7 +702,14 @@ Formatted with keys sorted
     null
   ],
   "b": 1
-}`,
+}
+
+Minified
+{"b":1,"a":[true,null]}
+
+Invalid input
+{"b":1,}
+The parser rejects the trailing comma. The page shows the engine error and does not invent a repaired document.`,
     faqs: [
       {
         question: "Does it accept trailing commas or comments?",

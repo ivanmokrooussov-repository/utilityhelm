@@ -1,18 +1,33 @@
 ---
 import Base from "../layouts/Base.astro";
 import BrandBlock from "../components/BrandBlock.astro";
-import { affiliateDisclosure, contactUrl, siteName, sites } from "../config";
+import { affiliateDisclosure, contactUrl, githubUrl, siteName, siteUrl, sites } from "../config";
 import { checkedOn } from "../data/models";
-import { brandDescription, brandGraph } from "../lib/brand";
+import { brandGraph } from "../lib/brand";
+import { breadcrumbStructuredData } from "../lib/schema";
 import { groups, tools } from "../lib/tools";
+const jsonLd = [
+  brandGraph(),
+  breadcrumbStructuredData([
+    { name: "Home", url: `${siteUrl}/` },
+    { name: "About", url: `${siteUrl}/about/` },
+  ]),
+];
 ---
-<Base title={`About ${siteName} – free browser tools (utility.helmhubtools.com)`} description={brandDescription()} jsonLd={brandGraph()}>
+<Base title={`About ${siteName} – free browser tools (utility.helmhubtools.com)`} description="Ivan publishes UtilityHelm, a free MIT-licensed site of browser tools. This page explains how prices and other facts are checked, and how to send a correction." jsonLd={jsonLd}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
   <h1>About {siteName}</h1>
   <BrandBlock />
-  <p class="lede">{siteName} is a static collection of {tools.length} small utilities in {groups.length} groups. The pages are files. There is no account and no database.</p>
+  <p class="lede">{siteName} is a static collection of {tools.length} small utilities in {groups.length} groups. The pages are files. There is no account and no database. Ivan publishes it.</p>
   <p>Most tools finish in the browser. A few have to ask a public service because a web page cannot see another site's DNS, certificate, or HTML on its own. Those pages name the service and what is sent. They show the response they got. They do not fill a gap with a made-up answer.</p>
-  <p>AI prices and context windows were copied from each provider's own pages on {checkedOn}. The model table links to those pages. When a provider changes a price, the figure here stays wrong until someone checks the page and updates the data file.</p>
+  <h2>How facts are gathered and checked</h2>
+  <p>AI prices and context windows are copied from each provider's own pages. The current table was checked on {checkedOn}. Each row links to the price page and the context page and shows the day that row was checked. The calculator uses the Standard or paid text rate stored in that table. It does not add batch, fast, regional, or cache-write prices.</p>
+  <p>When a provider changes a price, the figure here stays wrong until someone opens the official page and updates the data file. A missing figure is left blank. It is not filled from memory or from another website.</p>
+  <p>Token counts on this site are estimates unless a tool is counting characters, bytes, or words. The token counter and the prompt-length estimator are not a provider tokenizer. For a bill, use the token usage the API returns.</p>
+  <p>Comparison guides quote another site only for what that site's own page said on the date named in the guide. If a page could not be read, the guide says so and does not invent a feature.</p>
+  <p>The checked price table is also published as a downloadable <a href="/data/ai-api-prices/">AI API price dataset</a> in JSON and CSV.</p>
+  <h2>Open source</h2>
+  <p>{siteName} is MIT-licensed open source. The site files are in the <a href={githubUrl} rel="noopener" target="_blank">GitHub repository</a>. You can read the tool code, the price table, and the license there.</p>
   <h2>Related sites</h2>
   <ul class="links">
     <li><a href={sites.helmHub} rel="noopener" target="_blank">Helm Hub</a>, the home for this family of free tool and directory websites.</li>
@@ -23,8 +38,8 @@ import { groups, tools } from "../lib/tools";
     <li><a href={sites.aiModelReviewHub} rel="noopener" target="_blank">AI Model & Tool Review Hub</a>, longer notes on models.</li>
     <li><a href={sites.privateAsync} rel="noopener" target="_blank">PrivateAsync</a>, for people who want more of their browsing off other people's servers.</li>
   </ul>
-  <h2>Corrections</h2>
-  <p>If a price, a limit, or a tool result is wrong, send the official page that shows the current fact through <a href={contactUrl} rel="noopener" target="_blank">our publisher page</a>.</p>
+  <h2>Corrections and contact</h2>
+  <p>If a price, a limit, or a tool result is wrong, send the official page that shows the current fact through <a href={contactUrl} rel="noopener" target="_blank">our publisher page</a>, or open an issue on <a href={`${githubUrl}/issues`} rel="noopener" target="_blank">GitHub</a>.</p>
   <p>{affiliateDisclosure} Current links are listed on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page.</p>
   <p>{siteName} is not affiliated with Cloudflare, Google, IANA, Have I Been Pwned, HackerTarget, networkcalc, or the model providers. Their names appear because the tools use their public interfaces.</p>
 </Base>

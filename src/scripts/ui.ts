@@ -41,6 +41,23 @@ export async function renderResult(out: HTMLElement, button: HTMLButtonElement |
   }
 }
 
+export function bindCopyLink(): void {
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>("button[data-copy-link]");
+    if (!button) return;
+    const original = button.textContent ?? "Copy link to this tool";
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      button.textContent = "Link copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    setTimeout(() => {
+      button.textContent = original;
+    }, 1200);
+  });
+}
+
 export function bindCopy(root: HTMLElement): void {
   root.addEventListener("click", async (event) => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>("button[data-copy]");

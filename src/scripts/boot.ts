@@ -1,4 +1,4 @@
-import { bindCopy, messageOf } from "./ui";
+import { bindCopy, bindCopyLink, messageOf } from "./ui";
 
 const loaders: Record<string, () => Promise<{ mount: (root: HTMLElement) => void }>> = {
   "dns-lookup": () => import("./tools/domain"),
@@ -39,6 +39,7 @@ export function boot(): void {
   const root = document.querySelector<HTMLElement>("#tool-app");
   if (!root?.dataset.tool) return;
   bindCopy(root);
+  bindCopyLink();
   const load = loaders[root.dataset.tool];
   const out = root.querySelector<HTMLElement>("[data-out]");
   if (!load) {

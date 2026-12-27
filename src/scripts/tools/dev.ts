@@ -1,5 +1,6 @@
 import { explainCron, nextRuns, parseCron } from "../../lib/cron";
 import { escapeHtml } from "../../lib/format";
+import { formatJsonText } from "../../lib/jsonfmt";
 import { field, formOf, outOf, renderResult } from "../ui";
 
 export function mount(root: HTMLElement): void {
@@ -12,7 +13,7 @@ export function mount(root: HTMLElement): void {
     const button = event.submitter instanceof HTMLButtonElement ? event.submitter : form.querySelector("button");
     const op = button instanceof HTMLButtonElement ? button.value : "";
     void renderResult(out, button, async () => {
-      if (slug === "json-formatter") return formatJson(form);
+      if (slug === "json-formatter") return formatJson(form, op === "minify");
       if (slug === "base64") return convertBase64(form);
       if (slug === "url-codec") return convertUrl(form, op);
       if (slug === "unix-time") return convertTime(form, op);
@@ -22,32 +23,17 @@ export function mount(root: HTMLElement): void {
       return "";
     });
   });
+  form.querySelector("[data-sample]")?.addEventListener("click", () => {
+    const area = form.querySelector<HTMLTextAreaElement>('textarea[name="text"]');
+    if (area) area.value = '{"b":1,"a":[true,null]}';
+  });
 }
 
-function formatJson(form: HTMLFormElement): string {
-  const text = field(form, "text");
-  if (!text.trim()) throw new Error("Paste JSON.");
-  let value: unknown;
-  try {
-    value = JSON.parse(text);
-  } catch (error) {
-    throw new Error(error instanceof Error ? error.message : "Invalid JSON.");
-  }
-  if (form.querySelector<HTMLInputElement>('input[name="sort"]')?.checked) value = sortKeys(value);
-  const pretty = JSON.stringify(value, null, 2);
-  const kind = Array.isArray(value) ? "array" : value === null ? "null" : typeof value;
-  return `<p>Valid JSON. Root is ${escapeHtml(kind)}.${form.querySelector<HTMLInputElement>('input[name="sort"]')?.checked ? " Object keys were sorted." : ""}</p><pre class="record" data-json>${escapeHtml(pretty)}</pre><p><button type="button" data-copy="[data-json]">Copy</button></p>`;
-}
-
-function sortKeys(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(sortKeys);
-  if (value && typeof value === "object") {
-    const entries = Object.keys(value as Record<string, unknown>)
-      .sort()
-      .map((key) => [key, sortKeys((value as Record<string, unknown>)[key])]);
-    return Object.fromEntries(entries);
-  }
-  return value;
+function formatJson(form: HTMLFormElement, minify: boolean): string {
+  const sort = form.querySelector<HTMLInputElement>('input[name="sort"]')?.checked ?? false;
+  const result = formatJsonText(field(form, "text"), { sort, minify });
+  const action = minify ? "Minified JSON." : "Valid JSON.";
+  return `<p>${action} Root is ${escapeHtml(result.kind)}.${sort ? " Object keys were sorted." : ""}</p><pre class="record" data-json>${escapeHtml(result.output)}</pre><p><button type="button" data-copy="[data-json]">Copy</button></p>`;
 }
 
 function convertBase64(form: HTMLFormElement): string {

@@ -6,7 +6,7 @@ import { checkedOn, models } from "../data/models";
 import { brandDescription, brandGraph } from "../lib/brand";
 import { groups, tools, toolsInGroup } from "../lib/tools";
 ---
-<Base title={`${siteName} – free online tools (utility.helmhubtools.com)`} description={brandDescription()} jsonLd={brandGraph()}>
+<Base title={`${siteName} – free online tools (utility.helmhubtools.com)`} description="Free browser tools for DNS, SEO, AI API prices, passwords, JSON, and everyday developer work. Most tools run on your device. No account." jsonLd={brandGraph()}>
   <section class="hero">
     <p class="eyebrow">{tools.length} tools · no account</p>
     <h1>{siteName}</h1>
@@ -14,6 +14,8 @@ import { groups, tools, toolsInGroup } from "../lib/tools";
     <div class="cta-row">
       <a class="btn" href="/tools/">Browse the tools</a>
       <a class="btn ghost" href="/privacy/">What gets sent</a>
+      <a class="btn ghost" href="/tools/json-formatter/">JSON formatter</a>
+      <a class="btn ghost" href="/data/ai-api-prices/">AI price dataset</a>
     </div>
     <ul class="stats">
       <li><b>{tools.length}</b> tools</li>

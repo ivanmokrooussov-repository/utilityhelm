@@ -1,4 +1,4 @@
-import { alternateNames, sameAsLinks, siteName, siteUrl, sites } from "../config.ts";
+import { alternateNames, githubUrl, sameAsLinks, siteName, siteUrl, sites } from "../config.ts";
 import { groups, tools } from "./tools.ts";
 
 /** Opening sentence for the homepage and About brand block. */
@@ -8,12 +8,14 @@ export const brandLead = "UtilityHelm is a free website that offers small tools 
 export const brandNotHelm =
   "It is a website of free browser tools at utility.helmhubtools.com, not the Kubernetes package manager named Helm.";
 
-/** The site does not name a person as the maker, so the block names the family instead. */
+export const brandPublisher = "Ivan publishes it.";
+
 export const brandFamilyBefore = "UtilityHelm is part of the ";
 export const brandFamilyLink = "Helm Hub";
 export const brandFamilyAfter = " family of free websites.";
 
 export const helmHubUrl = sites.helmHub;
+export const sourceUrl = githubUrl;
 
 export const localToolSentence = "It runs in your browser, and nothing you type or choose is uploaded.";
 
@@ -33,7 +35,7 @@ export function brandFamilySentence(): string {
 
 /** Plain text of the visible brand block, used as the WebSite and Organization description. */
 export function brandDescription(): string {
-  return `${brandLead} ${brandNotHelm} ${brandOffer()} ${brandFamilySentence()}`;
+  return `${brandLead} ${brandNotHelm} ${brandOffer()} ${brandPublisher} ${brandFamilySentence()}`;
 }
 
 export function brandGraph(): Record<string, unknown> {
@@ -50,6 +52,7 @@ export function brandGraph(): Record<string, unknown> {
         url: `${siteUrl}/`,
         description,
         sameAs: [...sameAsLinks],
+        founder: { "@type": "Person", name: "Ivan" },
       },
       {
         "@type": "WebSite",

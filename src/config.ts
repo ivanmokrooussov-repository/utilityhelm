@@ -13,6 +13,9 @@ export const siteUrl = "https://utility.helmhubtools.com";
 
 export const contactUrl = "https://mokrooussov.gumroad.com";
 
+/** Public source for this site. The MIT license is in the repository. */
+export const githubUrl = "https://github.com/ivanmokrooussov-repository/utilityhelm";
+
 /** Sibling sites. These are not affiliate links. */
 export const sites = {
   helmHub: "https://helmhubtools.com",
@@ -29,7 +32,7 @@ export const sites = {
  * There is no social account or directory listing for UtilityHelm here.
  * The publisher page is the contact link already used on About.
  */
-export const sameAsLinks = [contactUrl] as const;
+export const sameAsLinks = [contactUrl, githubUrl] as const;
 
 export const alternateNames = ["Utility Helm", "utility.helmhubtools.com", "UtilityHelm free browser tools"] as const;
 

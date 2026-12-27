@@ -11,7 +11,7 @@ const active = Object.keys(affiliateLinks).flatMap((id) => {
   <h1>Affiliate disclosure</h1>
   <p class="lede">Some links are affiliate links; we may earn a commission at no cost to you. Those links are labelled <span class="aff">affiliate</span> and use <code>rel="sponsored"</code>.</p>
   <p>You should not pay more because of the link, unless the seller's own offer says otherwise. {siteName} does not set the seller's price. A commission does not change a tool result, a price in the model table, or the order of the tools.</p>
-  <p>Every earning URL lives in <code>src/config.ts</code> under <code>affiliateLinks</code>. A slot that is null or blank renders no button. Tool pages do not contain a tracking URL of their own.</p>
+  <p>Every earning URL is stored in one list on this site. A slot that is empty draws no button. Tool pages do not contain a tracking URL of their own.</p>
   {active.length === 0 ? (
     <p><strong>In this build, no affiliate link is active.</strong></p>
   ) : (

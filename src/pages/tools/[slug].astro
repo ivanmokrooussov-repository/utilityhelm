@@ -15,7 +15,7 @@ const answer = answerBySlug.get(tool.slug);
 if (!answer) throw new Error(`Missing answer page content for ${tool.slug}`);
 const jsonLd = toolStructuredData(tool, answer, group?.name ?? "Tools");
 ---
-<Base title={`${tool.name} – ${siteName} (utility.helmhubtools.com)`} description={answer.answer} jsonLd={jsonLd}>
+<Base title={`${tool.name} – ${siteName} (utility.helmhubtools.com)`} description={tool.summary} jsonLd={jsonLd}>
   <ToolFrame tool={tool}>
     <ToolBody tool={tool} />
   </ToolFrame>
