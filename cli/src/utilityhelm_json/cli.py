@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Optional, Sequence, TextIO
 
 from . import __version__
-from .checker import JsonIssue, check_and_format, parse_json
+from .checker import JsonIssue, JsonTooDeep, check_and_format, parse_json
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -76,6 +76,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except JsonIssue as issue:
         print(issue.format(), file=sys.stderr)
         return 1
+    except JsonTooDeep:
+        print("JSON is too deeply nested.", file=sys.stderr)
+        return 2
+    except RecursionError:
+        print("JSON is too deeply nested.", file=sys.stderr)
+        return 2
+    except Exception:
+        print("Could not process the JSON input.", file=sys.stderr)
+        return 2
 
     sys.stdout.write(output)
     if not output.endswith("\n"):

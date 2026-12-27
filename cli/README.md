@@ -57,7 +57,7 @@ JSON does not allow a trailing comma before a closing brace. Remove the comma af
          ^
 ```
 
-Exit status is 0 for valid JSON, 1 for invalid JSON, and 2 for a usage or file error.
+Exit status is 0 for valid JSON, 1 for invalid JSON, and 2 for a usage error, a file error, or JSON nested more than 10,000 levels deep.
 
 Pretty-print uses two-space indentation, matching the [JSON formatter](https://utility.helmhubtools.com/tools/json-formatter/). Python keeps integers exactly. The browser tool follows JavaScript number rules.
 

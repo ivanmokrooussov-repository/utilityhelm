@@ -153,6 +153,41 @@ class CommonMistakeTests(unittest.TestCase):
         for sample in samples:
             self.assertEqual(parse_json(sample), json.loads(sample))
 
+    def test_large_integer_stays_exact(self) -> None:
+        text = "9007199254740993"
+        self.assertEqual(parse_json(text), 9007199254740993)
+        self.assertEqual(format_json(parse_json(text), minify=True), text)
+
+
+class DeepNestingTests(unittest.TestCase):
+    def _nested_array(self, depth: int) -> str:
+        return "[" * depth + "0" + "]" * depth
+
+    def _nested_object(self, depth: int) -> str:
+        return '{"k":' * depth + "0" + "}" * depth
+
+    def test_deep_arrays_parse_and_format(self) -> None:
+        text = self._nested_array(500)
+        value = parse_json(text)
+        self.assertEqual(format_json(value, minify=True), text)
+        pretty = format_json(value)
+        self.assertEqual(format_json(parse_json(pretty), minify=True), text)
+        self.assertEqual(format_json(value, minify=True, sort_keys=True), text)
+
+    def test_deep_objects_parse_and_format(self) -> None:
+        text = self._nested_object(500)
+        value = parse_json(text)
+        self.assertEqual(format_json(value, minify=True), text)
+        pretty = format_json(value)
+        self.assertEqual(format_json(parse_json(pretty), minify=True), text)
+        self.assertEqual(format_json(value, minify=True, sort_keys=True), text)
+
+    def test_too_deep_raises(self) -> None:
+        from utilityhelm_json.checker import JsonTooDeep, MAX_DEPTH
+
+        with self.assertRaises(JsonTooDeep):
+            parse_json(self._nested_array(MAX_DEPTH + 1))
+
 
 if __name__ == "__main__":
     unittest.main()
