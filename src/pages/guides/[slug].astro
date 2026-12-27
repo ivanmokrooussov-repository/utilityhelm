@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ComparisonTable from "../../components/ComparisonTable.astro";
 import { siteName, siteUrl } from "../../config";
-import { guideCheckedOn, guides, howToCheckedOn } from "../../data/guides";
+import { guideLastmod, guideCheckedLabel, guides } from "../../data/guides";
 import { articleStructuredData } from "../../lib/schema";
 export function getStaticPaths() {
   return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
@@ -10,13 +10,14 @@ export function getStaticPaths() {
 const { guide } = Astro.props;
 const pageUrl = `${siteUrl}/guides/${guide.slug}/`;
 const howTo = guide.kind === "How to";
-const checked = howTo || guide.slug === "cheapest-llm-api" ? howToCheckedOn : guideCheckedOn;
+const checked = guideCheckedLabel(guide);
+const lastmod = guideLastmod(guide);
 const jsonLd = articleStructuredData({
   title: guide.title,
   verdict: guide.verdict,
   url: pageUrl,
   datePublished: howTo ? "2026-12-27" : "2026-12-19",
-  dateModified: howTo || guide.slug === "cheapest-llm-api" ? "2026-12-27" : "2026-12-19",
+  dateModified: lastmod,
 });
 ---
 <Base title={`${guide.title} – ${siteName} (utility.helmhubtools.com)`} description={guide.description} jsonLd={jsonLd} ogType="article">
@@ -26,7 +27,7 @@ const jsonLd = articleStructuredData({
   <p class="small">{checked}</p>
   <p class="verdict">{guide.verdict}</p>
   <h2>{howTo ? "At a glance" : "Comparison"}</h2>
-  <ComparisonTable columns={guide.columns} rows={guide.rows} />
+  <ComparisonTable columns={guide.columns} rows={guide.rows} caption={checked.replace(/\.$/, "")} />
   {guide.sections.map((section) => (
     <section>
       <h2>{section.heading}</h2>

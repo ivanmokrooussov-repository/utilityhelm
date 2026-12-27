@@ -296,7 +296,7 @@ export const tools: Tool[] = [
     ],
     paragraphs: [
       "One estimate divides Unicode characters by 4 and rounds up. That is a rough English rule of thumb used on this site. It is not published by a provider as their tokenizer.",
-      "The other divides Unicode characters by 2.5 and rounds up. Anthropic's models overview says one million tokens is roughly 2.5 million Unicode characters on the tokenizer introduced with Claude Opus 4.7. That ratio is a description of Claude, not of GPT or Gemini.",
+      "The other divides Unicode characters by 2.5 and rounds up. That is a second labelled estimate used on this site, not a figure published on Anthropic's models overview. Anthropic's token counting page says Claude 4.7 and later models use a newer tokenizer, and that the same text produces approximately 30 percent more tokens than on earlier models. The glossary says that on those earlier models a token represents approximately 3.5 English characters.",
       "Punctuation, code, and languages other than English move the real count. For a bill, use the token usage the API returns.",
     ],
   },

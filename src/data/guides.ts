@@ -21,6 +21,14 @@ export type Guide = {
   related: { href: string; label: string }[];
 };
 
+export function guideCheckedLabel(guide: Guide): string {
+  return guide.kind === "How to" || guide.slug === "cheapest-llm-api" ? howToCheckedOn : guideCheckedOn;
+}
+
+export function guideLastmod(guide: Guide): string {
+  return guide.kind === "How to" || guide.slug === "cheapest-llm-api" ? "2026-12-27" : "2026-12-19";
+}
+
 const jsonEditor = "https://jsoneditoronline.org/";
 const jsonFormatterOrg = "https://jsonformatter.org/";
 const mxtoolbox = "https://mxtoolbox.com/dmarc.aspx";
@@ -441,7 +449,7 @@ export const guides: Guide[] = [
       {
         heading: "Steps",
         paragraphs: [
-          "Open the token counter and paste the prompt. Characters, UTF-8 bytes, and words are exact for that text. One estimate divides characters by 4 and rounds up. The other divides characters by 2.5 and rounds up. Anthropic's models overview says 1 million tokens is roughly 2.5 million Unicode characters on the tokenizer introduced with Claude Opus 4.7. That ratio is a description of Claude, not of GPT or Gemini.",
+          "Open the token counter and paste the prompt. Characters, UTF-8 bytes, and words are exact for that text. One estimate divides characters by 4 and rounds up. The other divides characters by 2.5 and rounds up. Both are labelled estimates used on this site. Anthropic's models overview does not publish a 2.5-character ratio. Anthropic's token counting page says Claude 4.7 and later models use a newer tokenizer, and that the same text produces approximately 30 percent more tokens than on earlier models. The glossary says that on those earlier models a token represents approximately 3.5 English characters. For an exact Claude count, use token counting with the model you plan to use.",
           "If you already have a token count, open the context-window checker, pick the model, and enter input tokens and output tokens. The page compares those numbers with the limits stored for that model. It does not invent a combined rule the provider did not state.",
           "If you only have the text, open the prompt-length estimator, paste the prompt, and pick the model. If the larger estimate is under the window, the text is likely to fit. If the smaller estimate is over the window, it does not fit. When the two estimates disagree, check with the provider's tokenizer before you rely on it.",
         ],
@@ -450,7 +458,7 @@ export const guides: Guide[] = [
         heading: "Worked example",
         paragraphs: [
           "Text: hello. Characters: 5. Words: 1. Characters divided by 4, rounded up: 2. Characters divided by 2.5, rounded up: 2. Neither figure is a provider tokenizer.",
-          "GPT-6 Luna, checked 2026-12-27, publishes a 1,050,000-token context window, 922,000 max input tokens, and 128,000 max output tokens. An input of 10,000 and an output of 500 sit under those stored limits.",
+          "GPT-6 Luna, checked 2026-12-27, publishes a 1,050,000-token context window and 128,000 max output tokens. The model page does not list a separate maximum input. An input of 10,000 and an output of 500 sit under those published limits.",
           "Gemini 4 Carbon and Gemini 4 Neon publish one window for input and output together, so those two counts are also summed. Output you still plan to generate needs room. Images, files, and tool definitions that you did not paste are not in the estimate.",
         ],
       },
@@ -495,7 +503,7 @@ export const guides: Guide[] = [
       {
         heading: "Worked example",
         paragraphs: [
-          "Title: Free JSON formatter and validator that stays local. That line is 50 characters, inside the 50 to 60 guide. Description: Paste JSON, pretty-print or minify it, or read the parser error. Sorting keys is optional. The text stays in your browser and is not uploaded. That line is 142 characters, inside the 140 to 160 guide.",
+          "Title: \"Free JSON formatter and validator that stays local.\" That line is 51 characters, inside the 50 to 60 guide. Description: \"Paste JSON, pretty-print or minify it, or read the parser error. Sorting keys is optional. The text stays in your browser and is not uploaded.\" That line is 142 characters, inside the 140 to 160 guide.",
           "Canonical URL: https://utility.helmhubtools.com/tools/json-formatter/. Image URL: a 1200 by 630 PNG you host yourself. The social preview image maker can draw that PNG on this device. Networks still crop, and they will not use the image until it is at a public URL.",
           "Open Graph and Twitter tags are duplicated on purpose. Some parsers read only one set.",
         ],

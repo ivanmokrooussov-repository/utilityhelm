@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import BrandBlock from "../components/BrandBlock.astro";
-import { affiliateDisclosure, contactUrl, githubUrl, siteName, siteUrl, sites } from "../config";
+import { affiliateDisclosure, contactEmail, contactUrl, githubUrl, siteName, siteUrl, sites } from "../config";
 import { checkedOn } from "../data/models";
 import { brandGraph } from "../lib/brand";
 import { breadcrumbStructuredData } from "../lib/schema";
@@ -39,7 +39,7 @@ const jsonLd = [
     <li><a href={sites.privateAsync} rel="noopener" target="_blank">PrivateAsync</a>, for people who want more of their browsing off other people's servers.</li>
   </ul>
   <h2>Corrections and contact</h2>
-  <p>If a price, a limit, or a tool result is wrong, send the official page that shows the current fact through <a href={contactUrl} rel="noopener" target="_blank">our publisher page</a>, or open an issue on <a href={`${githubUrl}/issues`} rel="noopener" target="_blank">GitHub</a>.</p>
+  <p>If a price, a limit, or a tool result is wrong, send the official page that shows the current fact through <a href={contactUrl} rel="noopener" target="_blank">our publisher page</a>, by email at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>, or as an issue on <a href={`${githubUrl}/issues`} rel="noopener" target="_blank">GitHub</a>.</p>
   <p>{affiliateDisclosure} Current links are listed on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page.</p>
   <p>{siteName} is not affiliated with Cloudflare, Google, IANA, Have I Been Pwned, HackerTarget, networkcalc, or the model providers. Their names appear because the tools use their public interfaces.</p>
 </Base>

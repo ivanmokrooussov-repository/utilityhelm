@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { affiliateLinks, contactUrl, githubUrl, sameAsLinks, sites } from "../src/config.ts";
+import { affiliateLinks, contactEmail, contactUrl, githubUrl, sameAsLinks, sites } from "../src/config.ts";
 import { answers, answerBySlug } from "../src/data/answers.ts";
 import { guideCheckedOn, guides, tableChecked } from "../src/data/guides.ts";
-import { checkedOn, models } from "../src/data/models.ts";
+import { checkedOn, modelById, models } from "../src/data/models.ts";
+import { lastmodForPath } from "../src/lib/lastmod.ts";
 import { brandDescription, brandGraph, brandLead, localToolSentence } from "../src/lib/brand.ts";
 import { priceDatasetCsv, priceDatasetJson } from "../src/lib/dataset.ts";
 import { formatJsonText } from "../src/lib/jsonfmt.ts";
@@ -174,5 +175,21 @@ describe("growth files and dataset", () => {
     const about = readFileSync(new URL("../src/pages/about.astro", import.meta.url), "utf8");
     assert.match(about, /Ivan publishes it/);
     assert.match(about, /MIT-licensed/);
+    assert.match(about, /contactEmail/);
+    assert.equal(contactEmail, "hello@helmhubtools.com");
+  });
+
+  it("keeps unpublished max-input values out of the model table", () => {
+    assert.equal(modelById.get("gpt-6-luna")?.maxInput, null);
+    assert.equal(modelById.get("gpt-6.1-terra")?.maxInput, null);
+    assert.equal(modelById.get("gpt-6.3-astra")?.maxInput, 922_000);
+    assert.equal(modelById.get("gpt-4.1")?.maxInput, null);
+    const guide = readFileSync(new URL("../src/data/guides.ts", import.meta.url), "utf8");
+    assert.equal(guide.includes("2.5 million Unicode"), false);
+    assert.match(guide, /51 characters/);
+    assert.equal(lastmodForPath("/guides/best-free-json-formatter/"), "2026-12-19");
+    assert.equal(lastmodForPath("/guides/format-and-validate-json/"), "2026-12-27");
+    assert.equal(lastmodForPath("/tools/base64/"), "2026-12-19");
+    assert.equal(lastmodForPath("/tools/json-formatter/"), "2026-12-27");
   });
 });

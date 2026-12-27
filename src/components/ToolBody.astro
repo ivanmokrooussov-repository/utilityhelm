@@ -192,7 +192,7 @@ const recordTypes = ["A", "AAAA", "CNAME", "MX", "NS", "TXT", "SOA", "CAA", "DS"
 
 {s === "api-cost" && (
   <form data-form>
-    <p class="small">Rates checked {checkedOn}. Standard or paid text tier only.</p>
+    <p class="small">Rates checked {checkedOn}. Standard or paid text tier only. Gemini 3.8 Flash is listed at $0.75 input and $3.75 output through 31 December 2026. Google lists $1.50 input and $7.50 output starting 1 January 2027. This calculator uses the rate in force on the checked date.</p>
     <div class="row">
       <ModelSelect />
       <label>Input tokens <input name="input" inputmode="numeric" value="1000" /></label>
@@ -205,7 +205,7 @@ const recordTypes = ["A", "AAAA", "CNAME", "MX", "NS", "TXT", "SOA", "CAA", "DS"
 
 {s === "model-prices" && (
   <div>
-    <p class="small">Checked {checkedOn}. Input, cached input, and output are USD per 1,000,000 tokens at the short-context or base rate. Long-context and later calendar rates are in the note, not in these three columns. Download the same table as <a href="/data/ai-api-prices.json">JSON</a> or <a href="/data/ai-api-prices.csv">CSV</a>.</p>
+    <p class="small">Checked {checkedOn}. Input, cached input, and output are USD per 1,000,000 tokens at the short-context or base rate. Long-context and later calendar rates are in the note, not in these three columns. Gemini 3.8 Flash changes on 1 January 2027: Google lists $1.50 input, $7.50 output, and $0.15 cached input from that date. The three price columns still show the rates in force through 31 December 2026. Download the same table as <a href="/data/ai-api-prices.json">JSON</a> or <a href="/data/ai-api-prices.csv">CSV</a>.</p>
     <div class="table-scroll">
       <table class="prices">
         <thead>

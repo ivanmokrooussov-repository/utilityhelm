@@ -119,12 +119,12 @@ export const models: ModelRate[] = [
     longOutputPerMillion: 0.75,
     longCachedInputPerMillion: 0.02,
     contextWindow: 1_050_000,
-    maxInput: 922_000,
+    maxInput: null,
     maxOutput: 128_000,
     unifiedWindow: false,
     deprecated: false,
     notes:
-      "Standard short-context rates. Prompts with more than 272,000 input tokens use 2× input and cache rates and 1.5× output for the full request. Batch and Flex are half of Standard. A regional processing uplift is not applied here.",
+      "Standard short-context rates. Prompts with more than 272,000 input tokens use 2× input and cache rates and 1.5× output for the full request. Batch and Flex are half of Standard. A regional processing uplift is not applied here. The model page lists a 1,050,000 context window and 128,000 max output, and does not list a separate maximum input.",
     priceSourceUrl: openaiPrice,
     contextSourceUrl: "https://developers.openai.com/api/docs/models/gpt-6-luna",
     checkedOn,
@@ -142,12 +142,12 @@ export const models: ModelRate[] = [
     longOutputPerMillion: 7.5,
     longCachedInputPerMillion: 0.1,
     contextWindow: 1_050_000,
-    maxInput: 922_000,
+    maxInput: null,
     maxOutput: 128_000,
     unifiedWindow: false,
     deprecated: false,
     notes:
-      "Standard short-context rates. Prompts with more than 272,000 input tokens use 2× input and cache rates and 1.5× output for the full request. Batch and Flex are half of Standard. Fast is twice Standard. A regional processing uplift is not applied here.",
+      "Standard short-context rates. Prompts with more than 272,000 input tokens use 2× input and cache rates and 1.5× output for the full request. Batch and Flex are half of Standard. Fast is twice Standard. A regional processing uplift is not applied here. The model page lists a 1,050,000 context window and 128,000 max output, and does not list a separate maximum input.",
     priceSourceUrl: openaiPrice,
     contextSourceUrl: "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
     checkedOn,
@@ -386,6 +386,11 @@ export const models: ModelRate[] = [
 
 export const modelById = new Map(models.map((model) => [model.id, model]));
 
-/** Anthropic's published rough ratio for the current tokenizer, from the models overview. */
+/**
+ * Second labelled estimate used on this site. Anthropic does not publish this
+ * ratio on the models overview. The token-counting and glossary pages describe
+ * the current tokenizer instead.
+ */
 export const claudeCharsPerToken = 2.5;
-export const claudeHeuristicSource = anthropicContext;
+export const claudeHeuristicSource = "https://platform.claude.com/docs/en/build-with-claude/token-counting";
+export const claudeGlossarySource = "https://platform.claude.com/docs/en/about-claude/glossary";

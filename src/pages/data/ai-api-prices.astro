@@ -28,7 +28,8 @@ const jsonLd = [
   <h2>How to cite it</h2>
   <p>UtilityHelm AI API list prices, checked {checkedOn}. {siteUrl}/data/ai-api-prices/. MIT license. The figures are list prices, not a quote for a particular account.</p>
   <h2>What is included</h2>
-  <p>Input, cached input, and output in USD per 1,000,000 tokens, plus the published context window and the source URLs. Long-context thresholds are included when the provider published them. Batch, Fast, Flex, regional uplifts, cache writes, and tool fees are not included.</p>
+  <p>Input, cached input, and output in USD per 1,000,000 tokens, plus the published context window and the source URLs. Long-context thresholds are included when the provider published them. A maximum input is included only when the model page lists one. Batch, Fast, Flex, regional uplifts, cache writes, and tool fees are not included.</p>
+  <p>Gemini 3.8 Flash is stored at the paid-tier rates Google lists through 31 December 2026: $0.75 input, $3.75 output, and $0.075 cached input. Google lists $1.50 input, $7.50 output, and $0.15 cached input starting 1 January 2027. Those January figures are not the rates in the download.</p>
   <div class="table-scroll">
     <table class="prices">
       <thead>
@@ -46,6 +47,7 @@ const jsonLd = [
             <td>
               <strong>{model.name}</strong>
               {model.deprecated && <span class="pill">Deprecated</span>}
+              {model.id === "gemini-3.8-flash" && <span class="pill">Price changes 1 January 2027</span>}
               <span class="src">{model.provider} · <code>{model.apiId}</code></span>
               <span class="src"><a href={model.priceSourceUrl} rel="noopener" target="_blank">Price source</a> · checked {model.checkedOn}</span>
             </td>

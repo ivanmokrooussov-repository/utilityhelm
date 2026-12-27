@@ -461,7 +461,7 @@ Sorting a column reorders these stored rows. It does not fetch new prices.`,
   {
     slug: "token-counter",
     answer:
-      "The token counter counts characters, bytes, and words exactly, then shows two token estimates. One divides characters by 4, and the other divides characters by 2 and a half, which is a rough Claude description rather than a GPT or Gemini tokenizer. It runs in your browser, and nothing you type or choose is uploaded.",
+      "The token counter counts characters, bytes, and words exactly, then shows two labelled token estimates: characters divided by 4, and characters divided by 2 and a half. Neither figure is a provider tokenizer. It runs in your browser, and nothing you type or choose is uploaded.",
     exampleIntro: "The word hello is short enough to check both estimates by hand. Neither estimate is a provider tokenizer.",
     example: `Text: hello
 
@@ -471,7 +471,7 @@ Characters divided by 4, rounded up: 2
 Characters divided by 2.5, rounded up: 2
 
 The divide-by-4 figure is a rough English rule of thumb used on this site.
-The divide-by-2.5 figure follows Anthropic's note that one million tokens is roughly 2.5 million Unicode characters on the tokenizer introduced with Claude Opus 4.7.
+The divide-by-2.5 figure is a second labelled estimate used on this site. Anthropic's token counting page says the current Claude tokenizer produces approximately 30 percent more tokens than earlier models.
 For a bill, use the token usage the API returns.`,
     faqs: [
       {
@@ -480,7 +480,7 @@ For a bill, use the token usage the API returns.`,
       },
       {
         question: "Which estimate is the Claude one?",
-        answer: "Characters divided by 2.5 and rounded up. Anthropic's models overview describes that ratio for the tokenizer introduced with Claude Opus 4.7. It is not a description of GPT or Gemini.",
+        answer: "Characters divided by 2.5 and rounded up. That is a site estimate, not a provider tokenizer. Anthropic's token counting page says the current Claude tokenizer produces approximately 30 percent more tokens than earlier models.",
       },
       {
         question: "Are the character and word counts estimates too?",
@@ -499,13 +499,13 @@ For a bill, use the token usage the API returns.`,
     exampleIntro: "Pick the model, then type counts from a tokenizer or an API response. This sample uses the limits stored for GPT-6 Luna.",
     example: `Model: GPT-6 Luna
 Stored context window: 1050000 tokens
-Stored max input: 922000 tokens
+Stored max input: not published separately on the GPT-6 Luna model page
 Stored max output: 128000 tokens
 Input you enter: 10000
 Output you enter: 500
 
 Both numbers are under the stored limits, so the page reports that they fit those limits.
-The page compares input with the stored max input and with the context window, and output with the stored max output.
+The page compares input with the context window, and with a published maximum input only when the model page lists one. Output is compared with the stored max output.
 It does not call the provider.`,
     faqs: [
       {

@@ -12,6 +12,7 @@ export const tagline = "Free browser tools for DNS, SEO, AI costs, and everyday 
 export const siteUrl = "https://utility.helmhubtools.com";
 
 export const contactUrl = "https://mokrooussov.gumroad.com";
+export const contactEmail = "hello@helmhubtools.com";
 
 /** Public source for this site. The MIT license is in the repository. */
 export const githubUrl = "https://github.com/ivanmokrooussov-repository/utilityhelm";
