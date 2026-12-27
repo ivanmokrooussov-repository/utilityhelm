@@ -296,7 +296,7 @@ export const tools: Tool[] = [
     ],
     paragraphs: [
       "One estimate divides Unicode characters by 4 and rounds up. That is a rough English rule of thumb used on this site. It is not published by a provider as their tokenizer.",
-      "The other divides Unicode characters by 2.5 and rounds up. Anthropic's models overview says one million tokens is roughly 2.5 million Unicode characters on the tokenizer introduced with Claude Opus 4.7. That ratio is a description of Claude, not of GPT or Gemini.",
+      "The other divides Unicode characters by 2.5 and rounds up. That is a second labelled estimate used on this site, not a figure published on Anthropic's models overview. Anthropic's token counting page says Claude 4.7 and later models use a newer tokenizer, and that the same text produces approximately 30 percent more tokens than on earlier models. The glossary says that on those earlier models a token represents approximately 3.5 English characters.",
       "Punctuation, code, and languages other than English move the real count. For a bill, use the token usage the API returns.",
     ],
   },
@@ -406,11 +406,11 @@ export const tools: Tool[] = [
     slug: "json-formatter",
     name: "JSON formatter and validator",
     group: "developer",
-    summary: "Parse JSON and pretty-print it, or show the parser error.",
+    summary: "Parse JSON and pretty-print or minify it, or show the parser error.",
     sends: null,
     steps: [
-      "Paste JSON.",
-      "Format it with two-space indentation. Sorting keys is optional and changes the order.",
+      "Paste JSON, or press Load sample to fill the worked example.",
+      "Format it with two-space indentation, or minify it to one line. Sorting keys is optional and changes the order.",
       "An error means JSON.parse rejected the text. The message is the engine's message.",
     ],
     paragraphs: [
@@ -599,6 +599,23 @@ export function toolsInGroup(id: GroupId) {
   return tools.filter((tool) => tool.group === id);
 }
 
+const extraRelated: Record<string, string[]> = {
+  "json-formatter": ["base64", "json-ld", "word-counter"],
+  "token-counter": ["prompt-length", "context-window", "api-cost"],
+  "context-window": ["token-counter", "prompt-length", "model-prices"],
+  "prompt-length": ["token-counter", "context-window", "api-cost"],
+  "api-cost": ["model-prices", "token-counter", "context-window"],
+  "model-prices": ["api-cost", "context-window", "token-counter"],
+  "meta-tags": ["snippet-preview", "link-preview", "social-image"],
+  "snippet-preview": ["meta-tags", "link-preview", "word-counter"],
+  "link-preview": ["meta-tags", "snippet-preview", "social-image"],
+  "json-ld": ["meta-tags", "json-formatter", "snippet-preview"],
+};
+
 export function relatedTools(tool: Tool, count = 3) {
-  return tools.filter((item) => item.group === tool.group && item.slug !== tool.slug).slice(0, count);
+  const preferred = (extraRelated[tool.slug] ?? [])
+    .map((slug) => tools.find((item) => item.slug === slug))
+    .filter((item): item is Tool => item != null);
+  const rest = tools.filter((item) => item.group === tool.group && item.slug !== tool.slug && !preferred.includes(item));
+  return [...preferred, ...rest].slice(0, count);
 }

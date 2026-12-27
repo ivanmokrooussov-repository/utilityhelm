@@ -164,6 +164,8 @@ table.prices button.linkish { background: none; color: var(--navy); border: 0; p
 .brand-block p:first-child, .verdict { margin-top: 0; }
 .brand-block p:last-child { margin-bottom: 0; }
 .answer { max-width: 46rem; font-size: 1.08rem; }
+.share-row { margin: .8rem 0 1rem; }
+.share-row button { background: var(--navy); color: #fff; border: 0; cursor: pointer; padding: .7rem 1.05rem; border-radius: 8px; font: 600 1rem var(--body); min-height: 44px; }
 .faq h3 { font-size: 1.05rem; margin-top: 1.1rem; }
 .faq p { margin: .3rem 0 0; }
 table.compare { border-collapse: collapse; width: 100%; background: var(--panel); font-size: .95rem; }

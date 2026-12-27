@@ -1,11 +1,14 @@
 ---
-import { affiliateDisclosure, siteName, sites } from "../config";
+import { affiliateDisclosure, contactEmail, githubUrl, siteName, sites } from "../config";
 const links = [
   ["/affiliate-disclosure/", "Affiliate disclosure"],
   ["/privacy/", "Privacy"],
   ["/about/", "About"],
+  [`mailto:${contactEmail}`, contactEmail],
   ["/guides/", "Guides"],
+  ["/data/ai-api-prices/", "AI price dataset"],
   ["/sitemap-index.xml", "Sitemap"],
+  [githubUrl, "Source on GitHub (MIT)"],
   [sites.indexHelm, "IndexHelm, a directory of AI software"],
 ];
 const family = [
@@ -30,6 +33,6 @@ const family = [
         <li><a href={href} rel="noopener" target="_blank">{label}</a></li>
       ))}
     </ul>
-    <p class="fine">{siteName} · Tools run in the browser. No account. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.</p>
+    <p class="fine">{siteName} · Tools run in the browser. No account. MIT-licensed open source. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.</p>
   </div>
 </footer>

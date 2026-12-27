@@ -21,6 +21,9 @@ const nordpassHere = tool.slug === "password-generator" || tool.slug === "passwo
 <h1>{tool.name}</h1>
 <p class="lede">{tool.summary}</p>
 <p class="answer">{answer.answer}</p>
+<p class="share-row">
+  <button type="button" class="secondary" data-copy-link>Copy link to this tool</button>
+</p>
 <div class="tool-app" id="tool-app" data-tool={tool.slug}>
   <p class={tool.sends ? "note-net" : "note-local"}>{tool.sends ?? "Nothing you type is sent. The work stays in this browser."}</p>
   <slot />

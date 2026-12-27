@@ -3,6 +3,7 @@ import { tools } from "../lib/tools.ts";
 
 export const tableChecked = "Checked December 2026";
 export const guideCheckedOn = "Checked December 19, 2026.";
+export const howToCheckedOn = "Checked December 27, 2026.";
 
 export type Cell = string | { label: string; href: string };
 
@@ -10,7 +11,7 @@ export type Guide = {
   slug: string;
   title: string;
   description: string;
-  kind: "Best free" | "Alternatives" | "Versus";
+  kind: "Best free" | "Alternatives" | "Versus" | "How to";
   verdict: string;
   sections: { heading: string; paragraphs: string[] }[];
   columns: string[];
@@ -19,6 +20,14 @@ export type Guide = {
   toolSlugs: string[];
   related: { href: string; label: string }[];
 };
+
+export function guideCheckedLabel(guide: Guide): string {
+  return guide.kind === "How to" || guide.slug === "cheapest-llm-api" ? howToCheckedOn : guideCheckedOn;
+}
+
+export function guideLastmod(guide: Guide): string {
+  return guide.kind === "How to" || guide.slug === "cheapest-llm-api" ? "2026-12-27" : "2026-12-19";
+}
 
 const jsonEditor = "https://jsoneditoronline.org/";
 const jsonFormatterOrg = "https://jsonformatter.org/";
@@ -330,7 +339,7 @@ export const guides: Guide[] = [
     slug: "cheapest-llm-api",
     title: "Cheapest LLM API",
     description:
-      "Standard text token rates from the OpenAI, Anthropic, and Google pricing pages, checked December 19, 2026.",
+      "Standard text token rates from the OpenAI, Anthropic, and Google pricing pages, checked December 27, 2026.",
     kind: "Best free",
     verdict:
       "On the Standard text rates in this table, GPT-6 Luna (short context) and Claude Haiku 5.5 (prompts up to 100,000 tokens) are tied at 0.10 USD per million input tokens and 0.50 USD per million output tokens. That is the lowest pair listed here. It is not a ranking of every model those companies sell, and it leaves out Batch mode, which both vendors price lower.",
@@ -338,9 +347,9 @@ export const guides: Guide[] = [
       {
         heading: "What cheapest means on this page",
         paragraphs: [
-          "The rates were read on December 19, 2026 from the OpenAI API pricing page, the Claude platform pricing page, and the Gemini API pricing page. Figures are USD per 1,000,000 tokens at the Standard or paid-tier text rate. Cache writes, Fast mode, regional uplifts, and tool fees are not in the verdict.",
+          "The rates were read on December 27, 2026 from the OpenAI API pricing page, the Claude platform pricing page, and the Gemini API pricing page. Figures are USD per 1,000,000 tokens at the Standard or paid-tier text rate. Cache writes, Fast mode, regional uplifts, and tool fees are not in the verdict.",
           "OpenAI's pricing page lists GPT-6 Luna Batch short rates at 0.05 USD input and 0.25 USD output. Anthropic's batch table lists Claude Haiku 5.5 at 0.05 USD input and 0.25 USD output per million tokens for prompts up to 100,000 tokens. Those Batch rates are lower than Standard and are not the ranking above.",
-          "A Gemini free tier marked free of charge is not entered as a zero token price, because that cell does not state a token allowance. DeepSeek, xAI, and other vendors are not in the table: their pricing pages were not used for this check. UtilityHelm's own price table was copied on 2026-12-05 and does not include every model id now on those pages, such as GPT-6.1 Terra, GPT-6.3 Astra, and Gemini 3.5 Flash-Lite.",
+          "A Gemini free tier marked free of charge is not entered as a zero token price, because that cell does not state a token allowance. DeepSeek, xAI, and other vendors are not in the table: their pricing pages were not used for this check. UtilityHelm's own price table was rechecked on 2026-12-27 and now includes GPT-6.3 Astra, GPT-6.1 Terra, Claude Opus 5.6, and Claude Sonnet 5.6. Gemini 3.5 Flash-Lite is listed below from Google's pricing page and is not in the calculator table.",
         ],
       },
       {
@@ -371,9 +380,147 @@ export const guides: Guide[] = [
     ],
     toolSlugs: aiSlugs,
     related: [
-      { href: "/tools/model-prices/", label: "UtilityHelm model price comparison, checked 2026-12-05" },
+      { href: "/tools/model-prices/", label: "UtilityHelm model price comparison, checked 2026-12-27" },
       { href: "/tools/api-cost/", label: "UtilityHelm API cost calculator" },
+      { href: "/data/ai-api-prices/", label: "Download the UtilityHelm AI API price dataset" },
       { href: sites.aiModelReviewHub, label: "AI Model & Tool Review Hub, practical AI model comparisons" },
+    ],
+  },
+  {
+    slug: "format-and-validate-json",
+    title: "How to format and validate JSON in the browser",
+    description:
+      "Format, minify, and validate JSON on this device. Includes a worked example, what invalid JSON looks like, and what this formatter does not do.",
+    kind: "How to",
+    verdict:
+      "Paste the JSON, press Format, and read the result. Valid JSON pretty-prints with two-space indentation. Invalid JSON shows the parser error. The text stays in the browser. This page does not repair trailing commas, comments, or single quotes.",
+    sections: [
+      {
+        heading: "Direct answer",
+        paragraphs: [
+          "A free JSON formatter that runs in the browser is the UtilityHelm JSON formatter at /tools/json-formatter/. It parses with JSON.parse, pretty-prints with two-space indentation, can minify to one line, and can sort object keys. Nothing you paste is uploaded.",
+        ],
+      },
+      {
+        heading: "Steps",
+        paragraphs: [
+          "Open the JSON formatter. Paste the document, or press Load sample to fill {\"b\":1,\"a\":[true,null]}. Press Format. The page reports that the root is an object, an array, or a primitive, then shows the pretty-printed text. Press Copy if you want that text on the clipboard.",
+          "Tick Sort object keys if you want keys in alphabetical order. Nested objects are sorted too. Arrays keep their order. Press Minify when you want one line with no extra spaces.",
+          "If the text is not JSON, the page shows the engine's error and does not offer a download or a guessed repair. Trailing commas, comments, and single quotes fail here even if some editors accept them.",
+        ],
+      },
+      {
+        heading: "Worked example",
+        paragraphs: [
+          "Input: {\"b\":1,\"a\":[true,null]}. Format produces an object with b first, then a as an array of true and null. Sort object keys puts a before b. Minify writes {\"b\":1,\"a\":[true,null]}.",
+          "Invalid input: {\"b\":1,}. The trailing comma is not valid JSON, so the parser rejects it. Remove the comma and format again.",
+          "Numbers that JavaScript cannot represent exactly follow JavaScript number rules. The page does not pretend a rounded number is the original digits.",
+        ],
+      },
+    ],
+    columns: ["Step", "What you do", "What the page shows"],
+    rows: [
+      ["1", "Paste JSON or load the sample.", "The text stays in the box. Nothing is uploaded."],
+      ["2", "Press Format, or Minify, with optional key sort.", "Pretty-printed or minified JSON, or the parser error."],
+      ["3", "Copy the result if you need it elsewhere.", "The clipboard gets the text in the result box."],
+    ],
+    toolSlugs: ["json-formatter"],
+    related: [
+      { href: "/tools/json-formatter/", label: "Open the JSON formatter" },
+      { href: "/guides/best-free-json-formatter/", label: "Best free JSON formatter" },
+      { href: sites.dataHelm, label: "DataHelm, free browser tools for CSV and JSON" },
+    ],
+  },
+  {
+    slug: "count-tokens-and-context-window",
+    title: "How to count tokens and check a context window",
+    description:
+      "Count characters, estimate tokens, and compare those counts with a model's published context window. Estimates are labelled. They are not a provider tokenizer.",
+    kind: "How to",
+    verdict:
+      "Paste the text into the token counter for exact character, byte, and word counts plus two labelled token estimates. Then put a real token count from a tokenizer or an API response into the context-window checker. If you only have pasted text, the prompt-length estimator compares both estimates with the published window and treats a split result as uncertain.",
+    sections: [
+      {
+        heading: "Direct answer",
+        paragraphs: [
+          "To count how many tokens a prompt uses, paste it into the UtilityHelm token counter for a labelled estimate, or use the provider's tokenizer or the usage numbers the API returns. To check whether a document fits a context window, compare a token count with the published window on the context-window checker.",
+        ],
+      },
+      {
+        heading: "Steps",
+        paragraphs: [
+          "Open the token counter and paste the prompt. Characters, UTF-8 bytes, and words are exact for that text. One estimate divides characters by 4 and rounds up. The other divides characters by 2.5 and rounds up. Both are labelled estimates used on this site. Anthropic's models overview does not publish a 2.5-character ratio. Anthropic's token counting page says Claude 4.7 and later models use a newer tokenizer, and that the same text produces approximately 30 percent more tokens than on earlier models. The glossary says that on those earlier models a token represents approximately 3.5 English characters. For an exact Claude count, use token counting with the model you plan to use.",
+          "If you already have a token count, open the context-window checker, pick the model, and enter input tokens and output tokens. The page compares those numbers with the limits stored for that model. It does not invent a combined rule the provider did not state.",
+          "If you only have the text, open the prompt-length estimator, paste the prompt, and pick the model. If the larger estimate is under the window, the text is likely to fit. If the smaller estimate is over the window, it does not fit. When the two estimates disagree, check with the provider's tokenizer before you rely on it.",
+        ],
+      },
+      {
+        heading: "Worked example",
+        paragraphs: [
+          "Text: hello. Characters: 5. Words: 1. Characters divided by 4, rounded up: 2. Characters divided by 2.5, rounded up: 2. Neither figure is a provider tokenizer.",
+          "GPT-6 Luna, checked 2026-12-27, publishes a 1,050,000-token context window and 128,000 max output tokens. The model page does not list a separate maximum input. An input of 10,000 and an output of 500 sit under those published limits.",
+          "Gemini 4 Carbon and Gemini 4 Neon publish one window for input and output together, so those two counts are also summed. Output you still plan to generate needs room. Images, files, and tool definitions that you did not paste are not in the estimate.",
+        ],
+      },
+    ],
+    columns: ["Question", "Tool", "What you get"],
+    rows: [
+      ["How many characters and words?", { label: "Token counter", href: "/tools/token-counter/" }, "Exact counts, plus two labelled token estimates."],
+      ["Will these token counts fit?", { label: "Context window checker", href: "/tools/context-window/" }, "A comparison with the stored window and max output."],
+      ["I only have the pasted prompt.", { label: "Prompt length estimator", href: "/tools/prompt-length/" }, "Both estimates against the published window, with uncertainty when they disagree."],
+    ],
+    toolSlugs: ["token-counter", "context-window", "prompt-length"],
+    related: [
+      { href: "/tools/token-counter/", label: "Open the token counter" },
+      { href: "/tools/context-window/", label: "Open the context window checker" },
+      { href: "/tools/api-cost/", label: "Estimate an API bill from token counts" },
+      { href: "/data/ai-api-prices/", label: "Download the checked price and context table" },
+    ],
+  },
+  {
+    slug: "title-tags-and-open-graph",
+    title: "How to write a title tag, meta description, and Open Graph tags",
+    description:
+      "How long a title and meta description should be, how to preview them, and how to generate canonical and Open Graph tags for a page.",
+    kind: "How to",
+    verdict:
+      "Aim for a title around 50 to 60 characters and a description around 140 to 160 characters, then preview the snippet. Search engines still rewrite both. Generate the title, description, canonical, Open Graph, and Twitter tags from the fields you intend to publish, then check a live URL with the link preview tool.",
+    sections: [
+      {
+        heading: "Direct answer",
+        paragraphs: [
+          "Titles around 50 to 60 characters and descriptions around 140 to 160 characters often fit on a phone. Those counts are a guide, not a published cutoff. Preview the snippet, generate the tags, and check the live page's Open Graph and Twitter tags after you publish.",
+        ],
+      },
+      {
+        heading: "Steps",
+        paragraphs: [
+          "Open the search snippet preview. Type the title, the URL, and the description you might publish. Switch to the narrow column to see wrapping. Use the character counts as a guide. Google and other engines rewrite titles and descriptions, and they change the width.",
+          "Open the meta tag generator. Fill in the title, description, and canonical URL. Add an image URL and site name if you want social tags. Copy the HTML. The generator escapes quotes so they do not break an attribute. It does not decide whether the title is a good one.",
+          "After the page is live, open the link preview checker and enter the URL. The card shows the title, description, and image URL that were actually in the HTML. Missing tags are listed as missing. Scripts that fill tags after load will not appear, because that tool reads the downloaded HTML.",
+        ],
+      },
+      {
+        heading: "Worked example",
+        paragraphs: [
+          "Title: \"Free JSON formatter and validator that stays local.\" That line is 51 characters, inside the 50 to 60 guide. Description: \"Paste JSON, pretty-print or minify it, or read the parser error. Sorting keys is optional. The text stays in your browser and is not uploaded.\" That line is 142 characters, inside the 140 to 160 guide.",
+          "Canonical URL: https://utility.helmhubtools.com/tools/json-formatter/. Image URL: a 1200 by 630 PNG you host yourself. The social preview image maker can draw that PNG on this device. Networks still crop, and they will not use the image until it is at a public URL.",
+          "Open Graph and Twitter tags are duplicated on purpose. Some parsers read only one set.",
+        ],
+      },
+    ],
+    columns: ["Job", "Tool", "What it does"],
+    rows: [
+      ["Preview length and wrapping", { label: "Search snippet preview", href: "/tools/snippet-preview/" }, "Shows a search-result shape and counts characters as you type."],
+      ["Generate the tags", { label: "Meta tag generator", href: "/tools/meta-tags/" }, "Builds title, description, canonical, Open Graph, and Twitter tags."],
+      ["Check a live URL", { label: "Link preview checker", href: "/tools/link-preview/" }, "Reads the tags in the HTML that a fetch service returns."],
+      ["Draw a share image", { label: "Social preview image maker", href: "/tools/social-image/" }, "Draws a 1200 by 630 PNG on this device."],
+    ],
+    toolSlugs: ["snippet-preview", "meta-tags", "link-preview", "social-image"],
+    related: [
+      { href: "/tools/snippet-preview/", label: "Open the snippet preview" },
+      { href: "/tools/meta-tags/", label: "Open the meta tag generator" },
+      { href: "/tools/link-preview/", label: "Open the link preview checker" },
     ],
   },
 ];

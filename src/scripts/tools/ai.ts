@@ -1,4 +1,4 @@
-import { claudeCharsPerToken, claudeHeuristicSource, modelById } from "../../data/models";
+import { claudeCharsPerToken, claudeGlossarySource, claudeHeuristicSource, modelById } from "../../data/models";
 import { escapeHtml, integer, usd, usdRate } from "../../lib/format";
 import { quote } from "../../lib/pricing";
 import { countText } from "../../lib/text";
@@ -113,7 +113,7 @@ function tokenReport(text: string): string {
     ["Words", integer(counts.words)],
     ["Estimate, characters / 4", `${integer(counts.estimateCharsOver4)} tokens`],
     ["Estimate, characters / 2.5", `${integer(counts.estimateClaude)} tokens`],
-  ])}<p>Characters divided by 4 is a rough estimate used on this site. It is not a provider tokenizer.</p><p>Characters divided by ${claudeCharsPerToken} follows Anthropic's note that one million tokens is roughly 2.5 million Unicode characters on the tokenizer introduced with Claude Opus 4.7. That ratio is about Claude, not about GPT or Gemini. <a href="${claudeHeuristicSource}" rel="noopener" target="_blank">Models overview</a>.</p>`;
+  ])}<p>Characters divided by 4 is a rough estimate used on this site. It is not a provider tokenizer.</p><p>Characters divided by ${claudeCharsPerToken} is a second labelled estimate used on this site. It is not a provider tokenizer, and Anthropic's models overview does not publish that ratio. Anthropic's token counting page says Claude 4.7 and later models use a newer tokenizer, and that the same text produces approximately 30 percent more tokens than on earlier models. The glossary says that on those earlier models a token represents approximately 3.5 English characters. For an exact Claude count, use token counting with the model you plan to use. <a href="${claudeHeuristicSource}" rel="noopener" target="_blank">Token counting</a> · <a href="${claudeGlossarySource}" rel="noopener" target="_blank">Glossary</a>.</p>`;
 }
 
 function bindSort(root: HTMLElement): void {

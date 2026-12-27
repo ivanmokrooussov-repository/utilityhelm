@@ -1,0 +1,29 @@
+# UtilityHelm
+
+> UtilityHelm is a free website of small tools that run in a web browser. Ivan publishes it. The live site is https://utility.helmhubtools.com. It is not the Kubernetes package manager named Helm. Most tools finish on the device. Tools that ask a public service name that service and what is sent.
+
+UtilityHelm is MIT-licensed open source: https://github.com/ivanmokrooussov-repository/utilityhelm
+
+## Most useful pages
+
+- [Home](https://utility.helmhubtools.com/): what the site is and every tool group
+- [JSON formatter and validator](https://utility.helmhubtools.com/tools/json-formatter/): pretty-print, minify, or show the parser error; the text stays in the browser
+- [How to format and validate JSON](https://utility.helmhubtools.com/guides/format-and-validate-json/): steps and a worked example
+- [Token counter](https://utility.helmhubtools.com/tools/token-counter/): exact character counts and two labelled token estimates
+- [How to count tokens and check a context window](https://utility.helmhubtools.com/guides/count-tokens-and-context-window/)
+- [Context window checker](https://utility.helmhubtools.com/tools/context-window/)
+- [AI API cost calculator](https://utility.helmhubtools.com/tools/api-cost/)
+- [Model price comparison](https://utility.helmhubtools.com/tools/model-prices/)
+- [AI API price dataset](https://utility.helmhubtools.com/data/ai-api-prices/): downloadable JSON and CSV of the checked list prices
+- [Meta tag generator](https://utility.helmhubtools.com/tools/meta-tags/)
+- [Search snippet preview](https://utility.helmhubtools.com/tools/snippet-preview/)
+- [How to write a title tag, meta description, and Open Graph tags](https://utility.helmhubtools.com/guides/title-tags-and-open-graph/)
+- [What's my IP](https://utility.helmhubtools.com/tools/my-ip/)
+- [About](https://utility.helmhubtools.com/about/): publisher, methodology, and contact
+- [Privacy](https://utility.helmhubtools.com/privacy/): what stays on the page and what is sent
+
+## Optional
+
+- [All tools](https://utility.helmhubtools.com/tools/)
+- [Guides](https://utility.helmhubtools.com/guides/)
+- [Sitemap](https://utility.helmhubtools.com/sitemap-index.xml)

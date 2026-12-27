@@ -2,7 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import AffiliateSlot from "../../components/AffiliateSlot.astro";
 import RecommendedTools from "../../components/RecommendedTools.astro";
-import { siteName, sites } from "../../config";
+import { siteName, siteUrl, sites } from "../../config";
+import { breadcrumbStructuredData } from "../../lib/schema";
 import { groups, toolsInGroup } from "../../lib/tools";
 export function getStaticPaths() {
   return groups.map((group) => ({ params: { slug: group.id }, props: { group } }));
@@ -10,7 +11,10 @@ export function getStaticPaths() {
 const { group } = Astro.props;
 const list = toolsInGroup(group.id);
 ---
-<Base title={`${group.name} – ${siteName} (utilityhelm.pages.dev)`} description={group.blurb}>
+<Base title={`${group.name} – ${siteName} (utility.helmhubtools.com)`} description={group.blurb} jsonLd={breadcrumbStructuredData([
+  { name: "Home", url: `${siteUrl}/` },
+  { name: group.name, url: `${siteUrl}/groups/${group.id}/` },
+])}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{group.name}</span></nav>
   <h1>{group.name}</h1>
   <p class="lede">{group.blurb}</p>

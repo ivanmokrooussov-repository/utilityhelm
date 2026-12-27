@@ -91,16 +91,16 @@ describe("cron", () => {
 
 describe("robots", () => {
   it("lets the longer allow rule win", () => {
-    const file = parseRobots("User-agent: *\nDisallow: /private\nAllow: /private/ok\nSitemap: https://utilityhelm.pages.dev/sitemap-index.xml\n");
+    const file = parseRobots("User-agent: *\nDisallow: /private\nAllow: /private/ok\nSitemap: https://utility.helmhubtools.com/sitemap-index.xml\n");
     assert.equal(decidePath(file, "/private/secret", "*").allowed, false);
     assert.equal(decidePath(file, "/private/ok", "*").allowed, true);
-    assert.equal(file.sitemaps[0], "https://utilityhelm.pages.dev/sitemap-index.xml");
+    assert.equal(file.sitemaps[0], "https://utility.helmhubtools.com/sitemap-index.xml");
   });
 });
 
 describe("headers and mail", () => {
   it("splits redirect hops", () => {
-    const parsed = parseHeaderDump("HTTP/1.1 301 Moved\nLocation: https://utilityhelm.pages.dev/\n\nHTTP/1.1 200 OK\nContent-Type: text/html\n");
+    const parsed = parseHeaderDump("HTTP/1.1 301 Moved\nLocation: https://utility.helmhubtools.com/\n\nHTTP/1.1 200 OK\nContent-Type: text/html\n");
     assert.equal(parsed.error, null);
     assert.equal(parsed.hops.length, 2);
     assert.equal(parsed.hops[0].code, 301);
